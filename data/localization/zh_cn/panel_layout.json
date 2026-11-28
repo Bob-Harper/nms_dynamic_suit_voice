@@ -1,0 +1,11 @@
+{
+    "title_overrides": {
+        "panel_profile": "用户配置",
+        "panel_updates": "更新",
+        "panel_audio": "音频修饰器",
+        "panel_models": "音频模型",
+        "panel_cache": "缓存",
+        "panel_system": "系统",
+        "panel_debug": "调试"
+    }
+}
