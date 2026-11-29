@@ -1,6 +1,6 @@
 # Dynamic No Man’s Sky Suit AI Voice Mod
 
-Version: 1.4.5 (Nexus.QUEEG)<br>
+Version: 1.4.6 (Nexus.Babelfish)<br>
 Author: [Bob-Harper](https://github.com/Bob-Harper)<br>
 Repository: [nms_dynamic_suit_voice](https://github.com/Bob-Harper/nms_dynamic_suit_voice)<br>
 [Kilvoctu](https://github.com/Kilvoctu): Thank you for your excellent codebase contributions; especially for the code that monitors sound file access. Without your insights this might have been a short lived project since my original method stopped working after a game patch.<br><br>
@@ -21,7 +21,8 @@ When No Man's Sky plays an audio file, it reads the physical file it finds insid
 
 Because the local pipeline generates variations ahead of time into a background cache, the system watcher instantly swaps a fresh file into your game folder, and proceeds to replenish the cache while you are still playing. If you have a powerful enough system, you could even bypass the caching by setting cache size to 0. EIther way, every notification is completely new — even when mass-selling stacks of items at a space station terminal. No more repetitive *"Units Received. Units Received. Units Received."*
 
-## Key Features (As of v1.4.0)
+## Key Features
+- **Interface converted to Localization:** Language packs can now be added or modified.  The mod ships with a small selection of starter languages, in the data/localization folder.  The installation and the interface both scan this folder on startup and display any valid languages as selections to choose from.  The installer will also update the user configuration to the selected language so the interface will automatically open into that language.  Any issues will cause the localization to fallback to English (en_us).  Note that at this time, localization only applies to the interface text, it does NOT affect the language used by the suit voice.  Note also that I do not speak other languages, any localization files are created with AI assistance so results may be unexpected or inaccurate.  I would be happy to include user edited localization files and additional language packs for download.
 - **Fully converted to Kokoro ONNX** TTS processing is now faster, more efficient, and has both Male and Female base voices to choose from.
 - **Centralized Control Dashboard:** A graphical config interface to launch and quit the tool, customize player name, adjust mod directory monitoring timings, or fine-tune processing effects.
 - **Standalone Architecture:** The Audiokinetic Wwise SDK requirement has been completely replaced by an included lightweight open-source converter. No software accounts, corporate registration, or heavy background installations of programs or third party software are required. (LLM and TTS models still required)
@@ -30,7 +31,7 @@ Because the local pipeline generates variations ahead of time into a background 
 - **Dedicated Update Panel:** Update through a top level panel for immediate user-initiated version checks and file updates.
 - **Stateful Quick Cache System:** Thread-isolated background queue managers to top up caches and intelligently handle file locks without interfering with Game.
 - **Protected VRAM Performance:** Runs lightweight models on CPU thread inference, leaving your GPU completely free to push maximum frame rates to the game.
-- **Integrated Token-based Debugging system:** Generated Debug Tokens can be used on the Debug panel within the main interface in some cases to access explanations, advice, and expose relevant settings for immediate resolution.  A direct link to the Issues page on the Github Repository is also provided for further discussion and assistance.  Log files are *NOT* transmitted automatically, to ensure user privacy.
+- **Integrated Token-based Debugging system:** Generated Debug Tokens can be used on the Debug panel within the main interface in some cases to access explanations, advice, and expose relevant settings for immediate resolution.  A direct link to the Issues page on the Github Repository is also provided for further discussion and assistance.  Log files are *NOT* transmitted automatically, to ensure user privacy.  If the debug tab is unavailable, a verbose description will be presented for support purposes.
 
 ### Persistent User Configuration Matrix
 Profile information and voice customizations are saved to `config/user_customization.json`. System settings such as paths, cache limits, and runtime attributes are saved in `config/environment_config.json`.  These settings will persist through updates.  The first time install ships with a set of default files for both to ensure values are included for initial startup, and as backups should the customized configuration files become unusable for any reason.
@@ -66,7 +67,8 @@ Install Python 3.11, extract the download, open a terminal in the extracted proj
 ```powershell
 py -3.11 installer.py
 ```
-Choose **Automatic Mode** for a streamlined setup, or run the installer steps individually. The installer creates its isolated `venv`, installs dependencies, prepares the local assets, and creates desktop shortcuts.
+Choose the language for the installer to use. This choice will also be saved to your user configuration for initial startup of the interface deck.
+Choose **Automatic Mode** for a streamlined setup, or run the installer steps individually with pauses for confirmation. The installer creates its isolated `venv`, installs dependencies, prepares the local assets, and creates desktop shortcuts.
 
 ### Launching the DSV Control Deck
 Double-click the generated desktop shortcut to open the unified Qt control deck. Use **ENGAGE AI CORE** to start monitoring your game directory. Closing the window with X hides it in the system tray; choose **Show Control Deck** to reopen it, or click **CLOSE EVERYTHING** to shut down all related processes and kill the application. You can also close everything with a dedicated button at the bottom left within the main interface window.
@@ -74,11 +76,11 @@ Double-click the generated desktop shortcut to open the unified Qt control deck.
 Configure your **Iteration Designation**, audio presets, and system settings across the layout slots without editing source code. **Save & Minimize** saves settings and immediately hides the window in the tray; **Apply Changes** saves and then leaves the control deck open.
 
 ### Enhanced Debug Support
-Open the **Debug** panel and review recently logged events, or manually enter a Debug token to see its explanation, likely causes, and suggested repair steps. Pre-calibrated tokens will automatically render their associated repair widget (like Paths) right next to your text readout for immediate review and repair.
+Open the **Debug** panel and review recently logged events, or manually enter a Debug token to see its explanation, likely causes, and suggested repair steps. Pre-calibrated tokens will automatically render their associated repair widget (such as Paths) right next to your text readout for immediate review and repair.
 
 Unexpected exceptions receive a `DSV-xxx` incident token. The matching traceback is saved locally in `logs/debug_reports.jsonl` and can be viewed directly in the interface by selecting it in the dropdown list.
 
-**QOL Automation:** The moment an exception popup or error signature is produced by the logging core, the issue is made accessible to the Debug panel. You do not need to write it down or screenshot it; navigate directly to the Debug panel and select it from the dropdown list of recently logged events. Review and redact details before sharing in a GitHub issue. The **Open GitHub issues** button only opens the Issues page in the repository; it does not submit a report, autofill fields, or search for related issues.
+**QOL Automation:** The moment an exception popup or error signature is produced by the logging core, the issue is made accessible to the Debug panel. You do not need to write it down or screenshot it; navigate directly to the Debug panel and select it from the dropdown list of recently logged events. Review and redact details before sharing in a GitHub issue. The **Open GitHub issues** button only opens the Issues page in the repository; it does not submit a report, autofill fields, or search for related issues. **If the Debug Tab is not accessible,** the entire traceback will be presented.  Select and copy snippets or use `Copy to Clipboard` to gather the entire output for a support post.  Please be sure to remove any personal information before including in a support request.
 
 ### Standalone Update Tab and Git Operations
 The dedicated **Updates Tab** manages workflows out in the open without relying on third-party server approval delays:
@@ -89,8 +91,7 @@ The dedicated **Updates Tab** manages workflows out in the open without relying 
 Update checks and downloads are user-initiated through the Updates panel; the application does not update itself automatically. The repository URL and branch are configuration values in `config/environment_config.json` for advanced users who might want to fork the repository.
 
 ## Future Framework Roadmap Ideas
-- **Interface Themes:** Moving interface palettes, fonts, and other design elements to a local `interface_theme.json` file for swappable interface styles.
-- **Interface Localization Support:** Refactoring all user-facing panel text elements into  `.json` localization dictionaries as language translation packs.
+- **Interface Localization Support:** Complete!
 - **Multiple Profiles:** Allow users to name and store their own created configurations and audio presets.
 - **User Config Backup:** Define a storage location outside the project structure to ensure user-created files are protected even if extinction-level events occur.
 
