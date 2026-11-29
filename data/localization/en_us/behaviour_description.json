@@ -1,0 +1,46 @@
+{
+  "wordiness": {
+    "Standard": {
+      "label": "Standard",
+      "description": "Standard length. Delivering information in one or two clear sentences."
+    },
+    "Verbose": {
+      "label": "Verbose",
+      "description": "Longer response length. Elaborates on information with three to five full sentences."
+    },
+    "Observer": {
+      "label": "Observer",
+      "description": "Ultra-short. A single, strict sentence under ten words with no personal names."
+    }
+  },
+  "tones": {
+    "Standard": {
+      "label": "Standard",
+      "description": "Dry, technical, emotionless readout."
+    },
+    "Poetic": {
+      "label": "Poetic",
+      "description": "Rhyming dramatic poetry in the style of 19th-century Romantic authors."
+    },
+    "Epic": {
+      "label": "Epic",
+      "description": "Cinematic trailer narration with broad, earth-shaking stakes."
+    },
+    "Lamentation": {
+      "label": "Lamentation",
+      "description": "Mournful, bleakly hilarious existential dread."
+    },
+    "Prophecy": {
+      "label": "Prophecy",
+      "description": "Cryptic, ancient present-tense vision foretelling your actions."
+    },
+    "Philosophical": {
+      "label": "Philosophical",
+      "description": "Deeply reflective and existential commentary on your situation."
+    },
+    "Military": {
+      "label": "Military",
+      "description": "Gruff tactical jargon delivered as direct battlefield combat commands."
+    }
+  }
+}

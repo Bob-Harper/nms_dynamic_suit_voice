@@ -1,27 +1,11 @@
 # interface/panels/panel_1_profile.py
+import json
 from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QComboBox
 )
 from pipeline.localization import t, LOCALIZATION_DIR, get_language, set_language
-
-
-LOCALE_DISPLAY_NAMES = {
-    "en_us": "English (US)",
-    "en_gb": "English (UK)",
-    "fr_fr": "Français (FR)",
-    "de_de": "Deutsch (DE)",
-    "es_es": "Español (ES)",
-    "es_mx": "Español (MX)",
-    "pt_br": "Português (BR)",
-    "ru_ru": "Русский (RU)",
-    "ja_jp": "日本語 (JP)",
-    "ko_kr": "한국어 (KR)",
-    "zh_cn": "简体中文 (CN)",
-    "zh_tw": "繁體中文 (TW)",
-    "tlh_kl": "tlhIngan Hol (KL)"
-}
 
 
 class ProfilePanel(QWidget):
@@ -263,20 +247,35 @@ class ProfilePanel(QWidget):
     def _populate_ui_locales(self):
         """Scans data/localization/ for installed locale folders and populates the dropdown."""
         self.ui_locale_combo.clear()
-        discovered = []
+        discovered: list[tuple[str, str]] = []
+
         if LOCALIZATION_DIR.is_dir():
             for entry in sorted(LOCALIZATION_DIR.iterdir()):
-                if entry.is_dir() and any(entry.glob("*.json")):
-                    discovered.append(entry.name.lower())
+                if not entry.is_dir():
+                    continue
+                interface_file = entry / "interface.json"
+                if not interface_file.is_file():
+                    continue
+
+                code = entry.name.lower()
+                display_name = ""
+                try:
+                    data = json.loads(interface_file.read_text(encoding="utf-8"))
+                    raw_name = data.get("locale_display_name")
+                    if isinstance(raw_name, str):
+                        display_name = raw_name.strip()
+                except (OSError, json.JSONDecodeError):
+                    pass
+
+                discovered.append((code, display_name))
 
         if not discovered:
-            discovered = ["en_us"]
+            discovered = [("en_us", "")]
 
-        for code in discovered:
-            friendly = LOCALE_DISPLAY_NAMES.get(code, code)
+        for code, display_name in discovered:
+            friendly = display_name if display_name else code
             label = f"{friendly} [{code}]" if friendly != code else code
             self.ui_locale_combo.addItem(label, code)
-
         active_code = get_language()
         if self.config and hasattr(self.config, "customization"):
             active_code = (

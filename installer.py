@@ -1,13 +1,82 @@
 # installer.py
-import subprocess
-import sys
+import json
 import os
 import shutil
-import json
-from pathlib import Path
+import subprocess
+import sys
 import traceback
+from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+LOCALIZATION_DIR = ROOT_DIR / "data" / "localization"
+
+from pipeline.localization import t
+
+def discover_locales() -> list[tuple[str, str]]:
+    """Returns [(code, display_name), ...] sorted by folder name."""
+    found: list[tuple[str, str]] = []
+    if LOCALIZATION_DIR.is_dir():
+        for entry in sorted(LOCALIZATION_DIR.iterdir()):
+            if not entry.is_dir():
+                continue
+            pack_file = entry / "interface.json"
+            if not pack_file.is_file():
+                continue
+
+            code = entry.name.lower()
+            label = code
+            try:
+                data = json.loads(pack_file.read_text(encoding="utf-8"))
+                raw_name = data.get("locale_display_name")
+                if isinstance(raw_name, str) and raw_name.strip():
+                    label = raw_name.strip()
+            except (OSError, json.JSONDecodeError):
+                pass
+
+            found.append((code, label))
+
+    return found or [("en_us", "English (US)")]
+
+
+def apply_locale(code: str) -> str:
+    code = (code or "en_us").strip().lower()
+    os.environ["NMS_DSV_LOCALE"] = code
+    try:
+        from pipeline import localization
+        if hasattr(localization, "set_language"):
+            localization.set_language(code)
+    except Exception:
+        pass
+    return code
+
+
+def choose_language(default_code: str = "en_us") -> str:
+    locales = discover_locales()
+
+    # If only 1 pack exists, no need to pester them unless you want to
+    if len(locales) == 1:
+        return apply_locale(locales[0][0])
+
+    print("\nSelect a language:")
+    default_idx = 1
+    for idx, (code, label) in enumerate(locales, start=1):
+        if code == default_code:
+            default_idx = idx
+        print(f"  {idx}) {label}")
+
+    while True:
+        raw = input(f"[{default_idx}]: ").strip()
+        if raw == "":
+            return apply_locale(locales[default_idx - 1][0])
+        if raw.isdigit():
+            num = int(raw)
+            if 1 <= num <= len(locales):
+                return apply_locale(locales[num - 1][0])
+        print(f"Please enter a number from 1 to {len(locales)}.")
+
 AUTOALL = False
 # ==============================================================================
 # VENV SELF-BOOTSTRAPPER
@@ -32,7 +101,7 @@ def run(cmd, desc):
     try:
         subprocess.run(cmd, check=True)
     except subprocess.CalledProcessError as error:
-        print(f"ERROR: {desc} failed.\n{error}")
+        print(t("INSTALL_001", desc=desc, error=error))
         sys.exit(1)
 
 
@@ -41,22 +110,18 @@ def run(cmd, desc):
 # -------------------------
 def choose_mode():
     global AUTOALL
-    print(
-        "\n--- Installation Mode ---\n"
-        "Auto Mode   : Installs everything and skips already-completed steps. (Recommended)\n"
-        "Guided Mode : Prompts before each step so you can manually skip assets or downloads.\n"
-    )
+    print(t("INSTALL_002"))
     while True:
-        choice = input("Run in Auto Mode? [Y/n]: ").strip().lower()
+        choice = input(t("INSTALL_003")).strip().lower()
         if choice in ("", "y", "yes"):
             AUTOALL = True
-            print("Auto mode enabled.\n")
+            print(t("INSTALL_004"))
             return
         if choice in ("n", "no"):
             AUTOALL = False
-            print("Guided mode enabled.\n")
+            print(t("INSTALL_005"))
             return
-        print("Invalid input. Please enter Y or N.")
+        print(t("INSTALL_006"))
 
 
 def step(desc, func, status_label=None):
@@ -65,23 +130,24 @@ def step(desc, func, status_label=None):
         result = func()
         ok = True if result is None else bool(result)
         if ok and status_label:
-            print(f"• {status_label}: OK")
+            print(t("INSTALL_007", label=status_label))
         return ok
 
     while True:
-        choice = input("Run this step? [Y/n]: ").strip().lower()
+        choice = input(t("INSTALL_008")).strip().lower()
         if choice in ("", "y", "yes"):
             result = func()
             ok = True if result is None else bool(result)
             if ok and status_label:
-                print(f"• {status_label}: OK")
+                print(t("INSTALL_007", label=status_label))
             return ok
         if choice in ("n", "no"):
-            print(f"Skipping: {desc}")
+            print(t("INSTALL_009", desc=desc))
             if status_label:
-                print(f"• {status_label}: SKIPPED")
+                print(t("INSTALL_010", label=status_label))
             return True
-        print("Invalid input. Please enter Y or N.")
+        print(t("INSTALL_006"))
+
 
 # -------------------------
 # Step: Check Python
@@ -91,8 +157,9 @@ def check_python():
     print(out)
 
     if not out.startswith("Python 3.11"):
-        print(f"ERROR: Installer requires Python 3.11; found {out}.")
+        print(t("INSTALL_011", version=out))
         sys.exit(1)
+
 
 # -------------------------
 # Step: Check Git
@@ -100,14 +167,12 @@ def check_python():
 def check_git():
     git_exe = shutil.which("git")
     if not git_exe:
-        print("ERROR: Git is not installed or was not found on your system PATH.")
-        print("The installer needs Git to fetch audio converter tools and support updates.")
-        print("Download Git for Windows at: https://git-scm.com")
-        print("After installing Git, close this terminal, open a new one, and run installer.py again.")
+        print(t("INSTALL_012"))
         sys.exit(1)
 
     out = subprocess.check_output([git_exe, "--version"], text=True).strip()
     print(out)
+
 
 # -------------------------
 # Step: Setup venv
@@ -117,41 +182,41 @@ def setup_venv():
     python_exe = sys.executable
 
     if not venv_path.exists():
-        run([python_exe, "-m", "venv", str(venv_path)], "Create virtual environment")
+        run([python_exe, "-m", "venv", str(venv_path)], t("INSTALL_013"))
 
-    print("Virtual environment ready.")
+    print(t("INSTALL_014"))
 
 
 # -------------------------
 # Step: Install requirements
 # -------------------------
 def install_reqs():
-    print("\n[MOD SETUP] >>> Entering environment sync and dependency boundary.")
+    print(t("INSTALL_015"))
 
     current_dir = ROOT_DIR
     python_exe = current_dir / "venv" / "Scripts" / "python.exe"
     requirements_file = current_dir / "requirements.txt"
 
     if not python_exe.exists():
-        print("[MOD SETUP] !!! CRITICAL ERROR: Virtual environment initialization failed.")
+        print(t("INSTALL_016"))
         sys.exit(1)
 
-    print("[MOD SETUP] Upgrading core package manager (pip)...")
-    run([str(python_exe), "-m", "pip", "install", "--upgrade", "pip"], "Upgrade pip")
+    print(t("INSTALL_017"))
+    run([str(python_exe), "-m", "pip", "install", "--upgrade", "pip"], t("INSTALL_018"))
 
     # Install utilities used to create Windows desktop shortcuts.
-    print("[MOD SETUP] Fetching specialized local environment tools...")
-    run([str(python_exe), "-m", "pip", "install", "winshell", "comtypes"], "Install shortcut utilities")
+    print(t("INSTALL_019"))
+    run([str(python_exe), "-m", "pip", "install", "winshell", "comtypes"], t("INSTALL_020"))
 
     target_url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
-    print("[MOD SETUP] Deploying lightweight local LLM dependencies...")
+    print(t("INSTALL_021"))
 
     run([
         str(python_exe), "-m", "pip", "install",
         "--only-binary=llama-cpp-python",
         "--extra-index-url", target_url,
         "-r", str(requirements_file)
-    ], "Install dependencies")
+    ], t("INSTALL_022"))
 
     if sys.platform == "win32":
         postinstall_script = current_dir / "venv" / "Scripts" / "pywin32_postinstall.py"
@@ -162,7 +227,7 @@ def install_reqs():
                 check=False,
             )
 
-    print("[MOD SETUP] <<< Environment synchronized successfully.\n")
+    print(t("INSTALL_023"))
 
 
 # -------------------------
@@ -181,32 +246,33 @@ def validate_configuration_layer():
     if not user_config_path.exists():
         if default_user_path.exists():
             shutil.copy2(default_user_path, user_config_path)
-            print("Created user_customization.json from default template.")
+            print(t("INSTALL_024"))
         else:
             with open(user_config_path, "w", encoding="utf-8") as f:
                 json.dump({}, f, indent=4)
-            print("WARNING: default_customization.json missing; created empty user_customization.json.")
+            print(t("INSTALL_025"))
     else:
-        print(f"user_customization.json ALREADY EXISTS ({user_config_path.stat().st_size} bytes). Leaving untouched.")
+        print(t("INSTALL_026", size=user_config_path.stat().st_size))
 
     if not env_config_path.exists():
         if default_env_path.exists():
             shutil.copy2(default_env_path, env_config_path)
-            print("Created environment_config.json from default template.")
+            print(t("INSTALL_027"))
         else:
-            print(f"FATAL: {default_env_path.resolve()} does not provide useable data.\nPath values from default_environment_config are required for installation.")
-            print(f"ERROR: Check to see if {env_config_path} is corrupted or failed to download.")
+            print(t("INSTALL_028", path=default_env_path.resolve()))
+            print(t("INSTALL_029", path=env_config_path))
             sys.exit(1)
     else:
-        print(f"environment_config.json ALREADY EXISTS ({env_config_path.stat().st_size} bytes). Leaving untouched.")
+        print(t("INSTALL_030", size=env_config_path.stat().st_size))
 
     for cfg_path in (user_config_path, env_config_path):
         try:
             with open(cfg_path, "r", encoding="utf-8") as f:
                 loaded_data = json.load(f)
         except Exception as e:
-            print(f"[DEBUG][CONFIG_VAL] JSON parse exception on {cfg_path.resolve()}: {type(e).__name__}: {e}")
-            print(f"ERROR: Failed to parse {cfg_path}: {e}")
+            print(t("INSTALL_031"))
+            print(f"{cfg_path.resolve()}: {type(e).__name__}: {e}")
+            print(t("INSTALL_032", path=cfg_path, error=e))
             sys.exit(1)
 
 
@@ -220,7 +286,7 @@ def download_model():
     env_config_path = config_dir / "environment_config.json"
 
     if not env_config_path.exists():
-        print(f"ERROR: Cannot download model. Configuration profile missing: {env_config_path}")
+        print(t("INSTALL_033", path=env_config_path))
         sys.exit(1)
 
     with open(env_config_path, "r", encoding="utf-8") as f:
@@ -233,7 +299,7 @@ def download_model():
     url = model_urls.get("qwen3_4b_q8_0")
 
     if not llm_model_setting or not url:
-        print("ERROR: Crucial model keys or URLs are missing inside config/environment_config.json")
+        print(t("INSTALL_034"))
         sys.exit(1)
 
     target_file = project_root / Path(llm_model_setting.strip('"'))
@@ -243,13 +309,12 @@ def download_model():
     if target_file.exists():
         actual_size = target_file.stat().st_size
         if actual_size > (10 * 1024 * 1024):
-            print("Model verified. Skipping download.")
-            return
+            print(t("INSTALL_035"))
         else:
-            print("Warning: Found incomplete configuration file stub. Re-downloading...")
+            print(t("INSTALL_036"))
             target_file.unlink()
 
-    print(f"Downloading model (approx 4.4 GB) to config location: {target_file}")
+    print(t("INSTALL_037", path=target_file))
 
     # Use the local environment's requests library inside the main process loop
     import requests
@@ -257,7 +322,7 @@ def download_model():
 
     with requests.get(url, headers=headers, stream=True) as r:
         r.raise_for_status()
-        total_size = int(r.headers.get('content-length', 0))
+        total_size = int(r.headers.get("content-length", 0))
         downloaded = 0
 
         with open(target_file, "wb") as f:
@@ -268,11 +333,15 @@ def download_model():
                     if downloaded % (50 * 1024 * 1024) < (1024 * 1024):
                         mb_done = downloaded / (1024 * 1024)
                         if total_size:
-                            print(f"Progress: {mb_done:.1f} MB / {total_size / (1024 * 1024):.1f} MB downloaded...", end="\r")
+                            mb_total = total_size / (1024 * 1024)
+                            print(
+                                t("INSTALL_038", done=f"{mb_done:.1f}", total=f"{mb_total:.1f}"),
+                                end="\r",
+                            )
                         else:
-                            print(f"Progress: {mb_done:.1f} MB downloaded...", end="\r")
+                            print(t("INSTALL_039", done=f"{mb_done:.1f}"), end="\r")
 
-    print("\nModel download complete.")
+    print(t("INSTALL_040"))
 
 
 # -------------------------
@@ -283,7 +352,7 @@ def copy_starter_wems():
     steam = Path("C:/Program Files (x86)/Steam/steamapps/common/No Man's Sky/GAMEDATA/MODS/DYNAMIC_SUIT_VOICE")
 
     if not starter.exists():
-        print(f"Error: Source directory {starter} not found.")
+        print(t("INSTALL_041", path=starter))
         return False
 
     copied = 0
@@ -307,11 +376,12 @@ def copy_starter_wems():
             shutil.copy2(src_file, dest_file)
             copied += 1
 
-        print(f"Mod folder ready ({copied} files copied, {skipped} existing files preserved).")
+        print(t("INSTALL_042", copied=copied, skipped=skipped))
         return True
     except Exception as e:
-        print(f"Failed to copy WEM assets (is the game currently running?): {e}")
+        print(t("INSTALL_043", error=e))
         return False
+
 
 # -------------------------
 # Step: Warmup TTS
@@ -324,7 +394,7 @@ def warmup_tts():
         python_exe = Path(sys.executable)
 
     # Force the subprocess execution pass to bypass capture pipes
-    print("Warmup TTS: Initializing local audio synthesis arrays...")
+    print(t("INSTALL_044"))
 
     subprocess.run(
         [str(python_exe), "-m", "pipeline.warmup_tts"],
@@ -353,12 +423,12 @@ def automate_audio_compiler_provisioning() -> bool:
 
     # Verification Guard: If the fresh tools are already active locally, skip entirely
     if expected_exe.exists():
-        print("[INSTALLER]: Audio compiler tools verified locally. Skipping.")
+        print(t("INSTALL_045"))
         return True
 
     print("\n")
-    print("[INSTALLER]: PROVISIONING AUDIO UTILITIES")
-    print(f"Pulling components to Target Destination: {target_fork_path}")
+    print(t("INSTALL_046"))
+    print(t("INSTALL_047", path=target_fork_path))
     print("\n")
 
     # Purge any corrupted folder stubs before pulling from the repository
@@ -366,7 +436,7 @@ def automate_audio_compiler_provisioning() -> bool:
         try:
             shutil.rmtree(target_fork_path)
         except Exception as e:
-            print(f"[INSTALLER WARNING]: Failed to clean temporary directory stubs: {e}")
+            print(t("INSTALL_048", error=e))
 
     assets_dir.mkdir(parents=True, exist_ok=True)
 
@@ -383,22 +453,21 @@ def automate_audio_compiler_provisioning() -> bool:
 
         # 3. Post-Clone Validation Check: Ensure the binaries actually materialized on disk
         if expected_exe.exists():
-            print("\n[INSTALLER SUCCESS]: Audio processing tools successfully synchronized!")
-            print(f"-> Verified: {expected_exe.name}")
-            print(f"-> Verified: {expected_exe.parent / 'oggenc2.exe'}")
-            print(f"-> Verified: {expected_exe.parent / 'libFLAC.dll'}")
+            print(t("INSTALL_049"))
+            print(t("INSTALL_050", name=expected_exe.name))
+            print(t("INSTALL_050", name=expected_exe.parent / "oggenc2.exe"))
+            print(t("INSTALL_050", name=expected_exe.parent / "libFLAC.dll"))
             return True
         else:
-            print("\n[INSTALLER CRITICAL]: Repository sync completed, but binaries were missing from the branch path.")
+            print(t("INSTALL_051"))
             return False
 
-    except FileNotFoundError as error:
-        print("\n[INSTALL LINK FAULT]: Git client environment not found on this workstation.")
-        print("Ensure Git is installed on your OS and registered in system environment paths.")
+    except FileNotFoundError:
+        print(t("INSTALL_052"))
         return False
     except subprocess.CalledProcessError as e:
-        print(f"\n[INSTALL LINK FAULT]: Automated repository synchronization aborted by server.")
-        print(f"Error Diagnostic Tracking Output: {e.stderr.decode('utf-8', errors='ignore')}")
+        err_text = e.stderr.decode("utf-8", errors="ignore") if e.stderr else str(e)
+        print(t("INSTALL_053", error=err_text))
         return False
 
 
@@ -413,8 +482,8 @@ def create_shortcuts():
         import win32com
         from win32com.client import Dispatch
     except ImportError as e:
-        print(f"WARNING: Shortcut libraries unavailable ({e}).")
-        print(f"You can still launch the mod manually using: {ROOT_DIR / 'launch_nms_dsv.py'}")
+        print(t("INSTALL_054", error=e))
+        print(t("INSTALL_055", path=ROOT_DIR / "launch_nms_dsv.py"))
         return False
 
     try:
@@ -425,7 +494,7 @@ def create_shortcuts():
         icon_path = root_dir / "assets" / "nms_dsv_256.ico"
 
         if not python_exe.exists():
-            print(f"WARNING: Virtual environment executable missing at {python_exe}")
+            print(t("INSTALL_056", path=python_exe))
             return False
 
         shortcuts_to_build = [
@@ -449,17 +518,16 @@ def create_shortcuts():
                 shortcut.IconLocation = item["icon"]
             shortcut.Save()
 
-        print(f"Desktop shortcut created at: {desktop}")
+        print(t("INSTALL_057", path=desktop))
         return True
 
     except Exception as e:
-        print(f"WARNING: Could not create desktop shortcut ({type(e).__name__}: {e}).")
-        print("This is often caused by Windows Controlled Folder Access or OneDrive Desktop sync.")
-        print(f"Setup is still complete—you can launch the app directly via: {ROOT_DIR / 'launch_nms_dsv.py'}")
+        print(t("INSTALL_058", error_type=type(e).__name__, error=e))
+        print(t("INSTALL_059", path=ROOT_DIR / "launch_nms_dsv.py"))
         return False
 
 
-def _restart_installer_in_venv(mode):
+def _restart_installer_in_venv(mode: str, locale_code: str):
     project_root = ROOT_DIR
     python_exe = project_root / "venv" / "Scripts" / "python.exe"
     if not python_exe.is_file():
@@ -467,13 +535,15 @@ def _restart_installer_in_venv(mode):
     if Path(sys.executable).resolve() == python_exe.resolve():
         return None
 
-    print("[BOOTSTRAP] Continuing setup inside the project virtual environment...")
+    print(t("INSTALL_060"))
     return subprocess.run(
         [
             str(python_exe),
             str(Path(__file__).resolve()),
             "--resume-after-venv",
             mode,
+            "--locale",
+            locale_code,
         ],
         cwd=project_root,
     ).returncode
@@ -484,44 +554,44 @@ def _restart_installer_in_venv(mode):
 # -------------------------
 def main():
     global AUTOALL
+    args = sys.argv[1:]
+    locale_code = "en_us"
+    if "--locale" in args:
+        i = args.index("--locale")
+        if i + 1 < len(args):
+            locale_code = args[i + 1].strip().lower()
+            del args[i : i + 2]
+
     resume_mode = (
-        sys.argv[2]
-        if len(sys.argv) == 3 and sys.argv[1] == "--resume-after-venv"
+        args[1]
+        if len(args) == 2 and args[0] == "--resume-after-venv"
         else None
     )
     if resume_mode not in (None, "auto", "guided"):
         raise ValueError(f"Unknown installer resume mode: {resume_mode}")
 
     if resume_mode is None:
-        print("\n=== NMS Dynamic Suit Voice Auto Setup ===")
-        print(f"[INIT] System Interpreter : {sys.executable}")
+        locale_code = choose_language(locale_code)
+        print(t("INSTALL_061"))
+        print(t("INSTALL_062", interpreter=sys.executable))
         choose_mode()
-        step("Check Python", check_python, "Python 3.11 check")
-        step("Check Git", check_git, "Git check")
-        step("Setup virtual environment", setup_venv, "venv")
+        step(t("INSTALL_063"), check_python, t("INSTALL_064"))
+        step(t("INSTALL_065"), check_git, t("INSTALL_066"))
+        step(t("INSTALL_067"), setup_venv, t("INSTALL_068"))
 
         handoff_status = _restart_installer_in_venv(
-            "auto" if AUTOALL else "guided"
+            "auto" if AUTOALL else "guided",
+            locale_code,
         )
         if handoff_status is not None:
             sys.exit(handoff_status)
-        print(f"[VENV] Active Interpreter : {sys.executable}")
+        print(t("INSTALL_069", interpreter=sys.executable))
     else:
+        apply_locale(locale_code)
         AUTOALL = resume_mode == "auto"
-        print(f"[VENV] Active Interpreter : {sys.executable}")
+        print(t("INSTALL_069", interpreter=sys.executable))
         check_python()
-
-
-    step("Install Python dependencies", install_reqs, "Dependencies")
-    step("Validate configuration matrix", validate_configuration_layer, "JSON Config")
-    step("Download LLM model", download_model, "LLM model")
-    step("Prepare MOD directory", copy_starter_wems, "WEMs updated")
-    step("Initialize TTS model", warmup_tts, "TTS models")
-    if not step("Retrieve Encoder", automate_audio_compiler_provisioning, "Encoder Retrieval"):
-        sys.exit(1)
-    step("Create Desktop Shortcut", create_shortcuts, "Desktop Fast-Boot Shortcut")
-    print("\n=== Setup complete. Go play! ===")
-
+        
 
 if __name__ == "__main__":
     main()

@@ -109,7 +109,10 @@ class SuitVoiceConfig:
         )
         self.llm_prompting = load_json(prompting_config_path)
 
-
+        self.behaviour_rules = {
+            "wordiness": self.llm_prompting.get("wordiness", {}),
+            "tones": self.llm_prompting.get("tones", {}),
+        }
         files = self.llm_prompting.get("files", {})
 
         self.transcripts_path = self.resolve_json_path(files.get("transcripts_path"), root_dir, must_exist=True) # JSON for intent mapping
@@ -153,17 +156,19 @@ class SuitVoiceConfig:
             if isinstance(val, str)
         }
 
+        
         locale = (getattr(self, "ui_locale", None) or "en_us").strip().lower()
-        behaviours_rel = Path("data") / "localization" / locale / "behaviour_rules.json"
-        self.behaviours_path = self.resolve_json_path(str(behaviours_rel), root_dir, must_exist=True)
-        raw_behaviours = json.loads(self.behaviours_path.read_text(encoding="utf-8"))
 
-        self.behaviour_rules = {
+        behaviours_rel = Path("data") / "localization" / locale / "behaviours_description.json"
+        self.behaviours_description_path = self.resolve_json_path(str(behaviours_rel), root_dir, must_exist=True)
+        raw_behaviours = json.loads(self.behaviours_description_path.read_text(encoding="utf-8"))
+
+        self.behaviour_description = {
             "wordiness": raw_behaviours.get("wordiness", {}),
             "tones": raw_behaviours.get("tones", {}),
         }
 
-        valid_tones = {k.casefold(): k for k in self.behaviour_rules["tones"]}
+        valid_tones = {k.casefold(): k for k in self.behaviour_description["tones"]}
         raw_tone = phrase_settings.get("tone")
         if isinstance(raw_tone, str) and raw_tone.casefold() in valid_tones:
             self.current_tone = valid_tones[raw_tone.casefold()]
@@ -172,7 +177,7 @@ class SuitVoiceConfig:
                 print(f"[CONFIG WARNING] Unrecognized tone '{raw_tone}' in user_customization.json; leaving untouched.")
             self.current_tone = raw_tone
 
-        valid_wordiness = {k.casefold(): k for k in self.behaviour_rules["wordiness"]}
+        valid_wordiness = {k.casefold(): k for k in self.behaviour_description["wordiness"]}
         raw_wordiness = phrase_settings.get("wordiness")
         if isinstance(raw_wordiness, str) and raw_wordiness.casefold() in valid_wordiness:
             self.current_wordiness = valid_wordiness[raw_wordiness.casefold()]

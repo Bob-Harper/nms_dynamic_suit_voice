@@ -1,4 +1,5 @@
 {
+  "locale_display_name": "简体中文 (CN)",
   "UI_DECK_INIT_000": "状态：{status}",
   "UI_DECK_INIT_001": "正在初始化 SuitVoiceConfig 层...",
   "UI_DECK_INIT_002": "正在加载应用程序配置",
