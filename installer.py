@@ -13,7 +13,52 @@ if str(ROOT_DIR) not in sys.path:
 
 LOCALIZATION_DIR = ROOT_DIR / "data" / "localization"
 
-from pipeline.localization import t
+class InstallerTranslator:
+    def __init__(self, localization_dir: Path, language: str = "en_us"):
+        self.localization_dir = localization_dir
+        self._fallback = self._load_pack("en_us")
+        self.set_language(language)
+
+    def _load_pack(self, language: str) -> dict[str, str]:
+        pack_file = self.localization_dir / language / "install.json"
+        if not pack_file.is_file():
+            return {}
+        try:
+            data = json.loads(pack_file.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                return {
+                    k: v for k, v in data.items()
+                    if isinstance(v, str) and k not in {"Default0", "BOF", "EOF"}
+                }
+        except Exception:
+            pass
+        return {}
+
+    def set_language(self, language: str) -> None:
+        lang = (language or "en_us").strip().lower()
+        self.language = lang
+        if lang == "en_us":
+            self._strings = dict(self._fallback)
+        else:
+            self._strings = {**self._fallback, **self._load_pack(lang)}
+
+    def t(self, key: str, **kwargs) -> str:
+        text = self._strings.get(key) or self._fallback.get(key) or key
+        if not kwargs:
+            return text
+        try:
+            return text.format(**kwargs)
+        except (KeyError, ValueError):
+            fallback = self._fallback.get(key)
+            if fallback and fallback != text:
+                try:
+                    return fallback.format(**kwargs)
+                except (KeyError, ValueError):
+                    pass
+            return text
+
+translator = InstallerTranslator(ROOT_DIR / "data" / "localization")
+t = translator.t
 
 def discover_locales() -> list[tuple[str, str]]:
     """Returns [(code, display_name), ...] sorted by folder name."""
@@ -591,7 +636,7 @@ def main():
         AUTOALL = resume_mode == "auto"
         print(t("INSTALL_069", interpreter=sys.executable))
         check_python()
-        
+
 
 if __name__ == "__main__":
     main()
