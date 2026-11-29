@@ -156,10 +156,10 @@ class SuitVoiceConfig:
             if isinstance(val, str)
         }
 
-        
+
         locale = (getattr(self, "ui_locale", None) or "en_us").strip().lower()
 
-        behaviours_rel = Path("data") / "localization" / locale / "behaviours_description.json"
+        behaviours_rel = Path("data") / "localization" / locale / "behaviour_description.json"
         self.behaviours_description_path = self.resolve_json_path(str(behaviours_rel), root_dir, must_exist=True)
         raw_behaviours = json.loads(self.behaviours_description_path.read_text(encoding="utf-8"))
 

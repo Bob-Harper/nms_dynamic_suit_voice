@@ -34,7 +34,7 @@ def _detect_initial_language() -> str:
         return str(lang).strip().lower() or "en_us"
     except Exception as error:
         record_exception(error, "Detecting initial localization setting")
-        print(f"[LOCALIZATION ERROR] {debug_error_message(error, 'Reading locale config')}")
+        print(f"[LOCALIZATION ERROR] {debug_error_message(error, 'Reading locale config', include_details=True)}")
         return "en_us"
 
 

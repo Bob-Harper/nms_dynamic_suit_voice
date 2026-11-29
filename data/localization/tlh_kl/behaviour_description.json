@@ -1,0 +1,46 @@
+{
+    "wordiness": {
+        "Standard": {
+            "label": "motlh",
+            "description": "'ab motlh. wa' pagh cha' mu'tlheghmey."
+        },
+        "Verbose": {
+            "label": "tIq",
+            "description": "De' tIq. wej pagh vagh mu'tlheghmey."
+        },
+        "Observer": {
+            "label": "bejwI'",
+            "description": "ngajqu'. wa' mu'tlhegh nap neH, pong Hutlh."
+        }
+    },
+    "tones": {
+      "Standard": {
+          "label": "motlh",
+          "description": "De' nap, cham mu', 'ej ghuHmoHmeH mu'mey."
+      },
+      "Poetic": {
+          "label": "bom mu'",
+          "description": "lut bom 'ej mu'tlheghmey 'IH."
+      },
+      "Epic": {
+          "label": "qun tIn",
+          "description": "lut tIn 'ej yoHqu'bogh De' QIch."
+      },
+      "Lamentation": {
+          "label": "'IQqu'",
+          "description": "'IQqu'bogh 'ej bepqu'bogh De' QIch."
+      },
+      "Prophecy": {
+          "label": "paq QIch",
+          "description": "qaSlaHbogh wanI'mey leghbogh De' QIch."
+      },
+      "Philosophical": {
+          "label": "yIn qech",
+          "description": "yIn 'ej meq qelqu'bogh De' QIch."
+      },
+      "Military": {
+          "label": "SuvwI' ra'",
+          "description": "may' ra'ghom mu'mey 'ej SuvwI' QIch."
+      }
+  }
+}

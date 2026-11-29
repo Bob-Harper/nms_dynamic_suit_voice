@@ -1,0 +1,46 @@
+{
+  "wordiness": {
+    "Standard": {
+      "label": "标准",
+      "description": "标准长度，以一至两句清晰语句传达信息。"
+    },
+    "Verbose": {
+      "label": "详尽",
+      "description": "较长篇幅，使用三至五句完整语句详细阐述信息。"
+    },
+    "Observer": {
+      "label": "观察者",
+      "description": "极简模式，仅用一句十字以内的严格陈述句播报，不包含个人称谓。"
+    }
+  },
+  "tones": {
+    "Standard": {
+      "label": "标准",
+      "description": "冷静、技术化、毫无感情波动的系统读数。"
+    },
+    "Poetic": {
+      "label": "诗意",
+      "description": "19世纪浪漫主义风格的押韵戏剧诗句。"
+    },
+    "Epic": {
+      "label": "史诗",
+      "description": "电影预告片式的宏大旁白，充满震撼人心的历史宿命感。"
+    },
+    "Lamentation": {
+      "label": "哀叹",
+      "description": "悲观凄凉又带点荒诞幽默的存在主义绝望感。"
+    },
+    "Prophecy": {
+      "label": "预言",
+      "description": "神秘古老的现在时神谕，预示你的行动轨迹。"
+    },
+    "Philosophical": {
+      "label": "哲思",
+      "description": "对当前处境的深刻反思与存在主义哲理剖析。"
+    },
+    "Military": {
+      "label": "军用",
+      "description": "硬核战术术语，如战场前线直接下达的作战指令。"
+    }
+  }
+}

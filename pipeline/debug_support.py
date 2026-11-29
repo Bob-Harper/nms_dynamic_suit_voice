@@ -61,13 +61,40 @@ def record_exception(
     return token
 
 
-def debug_error_message(error: BaseException, context: str) -> str:
-    related_token = extract_debug_token(str(error))
-    if related_token and related_token.startswith("DSV-"):
-        related_token = None
-    token = record_exception(error, context, related_token)
-    return f"{error}\n\nDEBUG TOKEN = {token}\n(Token key has been logged to the Event Viewer. Open the event log dropdown on the Debug Tab to query logs.)"
+def debug_error_message(
+        error: BaseException,
+        context: str,
+        include_details: bool = False,
+    ) -> str:
+        related_token = extract_debug_token(str(error))
+        if related_token and related_token.startswith("DSV-"):
+            related_token = None
+        token = record_exception(error, context, related_token)
 
+        base = (
+            f"{error}\n\n"
+            f"DEBUG TOKEN = {token}\n"
+            "(Token key has been logged to the Event Viewer. If the Debug Tab is "
+            "available, open its event log dropdown to query logs; otherwise, "
+            "check the GitHub or Nexus Mods discussion page for support.)"
+        )
+
+        if not include_details:
+            return base
+
+        tb_text = "".join(
+            traceback.format_exception(type(error), error, error.__traceback__)
+        ).strip()
+
+        return (
+            f"{base}\n\n"
+            "--- Full Diagnostic Details (Debug Tab may be unavailable) ---\n"
+            "Review and remove any personal information (such as local usernames or "
+            "file paths) before sharing in a support report.\n"
+            f"Context: {context}\n"
+            f"Exception: {type(error).__name__}\n"
+            f"{tb_text}"
+        )
 
 def load_debug_report(token: str) -> dict | None:
     if not DEBUG_REPORTS_PATH.exists():

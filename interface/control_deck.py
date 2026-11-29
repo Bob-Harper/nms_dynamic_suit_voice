@@ -79,7 +79,7 @@ class ConfigLoaderWorker(QThread):
             config_instance = SuitVoiceConfig(init_llm=False)
         except Exception as error:
             self.config_failed_signal.emit(
-                debug_error_message(error, t("UI_DECK_INIT_002"))
+                debug_error_message(error, t("UI_DECK_INIT_002"), include_details=True)
             )
             return
         self.config_loaded_signal.emit(config_instance)
@@ -238,15 +238,40 @@ class ControlDeckDashboard(QMainWindow):
         load_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.loading_msg = QLabel(t("UI_DECK_INIT_010"))
-        self.loading_msg.setStyleSheet("font-family: 'Consolas', monospace; color: #ffaa00; font-size: 12px;")
+        self.loading_msg.setWordWrap(True)
+        self.loading_msg.setTextInteractionFlags(
+            Qt.TextInteractionFlag.TextSelectableByMouse
+        )
+        self.loading_msg.setMaximumWidth(760)
+        self.loading_msg.setStyleSheet(
+            "font-family: 'Consolas', monospace; color: #ffaa00; font-size: 12px;"
+        )
 
         self.progress_bar = QProgressBar()
         self.progress_bar.setRange(0, 0)
         self.progress_bar.setFixedWidth(350)
         self.progress_bar.setStyleSheet("QProgressBar::chunk { background-color: #ffaa00; }")
 
+        self._copy_btn_base_style = (
+            "QPushButton { background-color: #1f2430; color: #e6edf3; border: 1px solid #3b4252;"
+            " border-radius: 4px; padding: 6px 12px; font-family: 'Consolas', monospace; }"
+            "QPushButton:hover { background-color: #2e3440; }"
+        )
+        self._copy_btn_flash_style = (
+            "QPushButton { background-color: #2e7d32; color: #ffffff; border: 1px solid #66bb6a;"
+            " border-radius: 4px; padding: 6px 12px; font-family: 'Consolas', monospace; }"
+        )
+        self._copy_btn_default_text = t("UI_DECK_INIT_016")  # or "Copy Error Message"
+        self._copy_flash_active = False
+
+        self.copy_error_btn = QPushButton(self._copy_btn_default_text)
+        self.copy_error_btn.setStyleSheet(self._copy_btn_base_style)
+        self.copy_error_btn.clicked.connect(self._copy_loading_error_to_clipboard)
+        self.copy_error_btn.hide()
+
         load_layout.addWidget(self.loading_msg, alignment=Qt.AlignmentFlag.AlignCenter)
         load_layout.addWidget(self.progress_bar, alignment=Qt.AlignmentFlag.AlignCenter)
+        load_layout.addWidget(self.copy_error_btn, alignment=Qt.AlignmentFlag.AlignCenter)
         self.main_layout.addWidget(self.loading_panel, stretch=1)
 
     def _append_telemetry_line(self, line: str):
@@ -294,11 +319,30 @@ class ControlDeckDashboard(QMainWindow):
         self.loader_thread.finished.connect(self._finish_shutdown_if_requested)
         self.loader_thread.start()
 
+    def _reset_copy_button_flash(self):
+        self._copy_flash_active = False
+        self.copy_error_btn.setText(self._copy_btn_default_text)
+        self.copy_error_btn.setStyleSheet(self._copy_btn_base_style)
+
+    def _copy_loading_error_to_clipboard(self):
+        clipboard = QApplication.clipboard()
+        if clipboard is not None:
+            clipboard.setText(self.loading_msg.text())
+        self._copy_flash_active = True
+        self.copy_error_btn.setText("Copied!")
+        self.copy_error_btn.setStyleSheet(self._copy_btn_flash_style)
+        QTimer.singleShot(300, self._reset_copy_button_flash)
+
     def on_config_loading_failed(self, error):
         if self._quit_requested:
             return
-        self.loading_msg.setText(f"{t('UI_DECK_INIT_013')}: {error}")
+        full_msg = f"{t('UI_DECK_INIT_013')}: {error}"
+        self.loading_msg.setText(full_msg)
+        self.loading_msg.setStyleSheet(
+            "font-family: 'Consolas', monospace; color: #ff5555; font-size: 12px;"
+        )
         self.progress_bar.hide()
+        self.copy_error_btn.show()
         self._set_status("UI_DECK_INIT_014", "#ff3333")
         QMessageBox.critical(
             self,
@@ -564,7 +608,7 @@ class ControlDeckDashboard(QMainWindow):
 
             except Exception as load_err:
                 message = debug_error_message(
-                    load_err, t("UI_DECK_INIT_028", module_name=module_name)
+                    load_err, t("UI_DECK_INIT_028", module_name=module_name, include_details=True)
                 )
                 print(f"{t('UI_DECK_INIT_029')} {message}")
 
@@ -619,7 +663,7 @@ class ControlDeckDashboard(QMainWindow):
                 t("UI_DECK_INIT_035"),
             )
         except Exception as e:
-            message = debug_error_message(e, t("UI_DECK_INIT_036"))
+            message = debug_error_message(e, t("UI_DECK_INIT_036"), include_details=True)
             QMessageBox.critical(
                 self,
                 t("UI_DECK_INIT_040"),
@@ -641,7 +685,7 @@ class ControlDeckDashboard(QMainWindow):
             )
             self.close()
         except Exception as e:
-            message = debug_error_message(e, t("UI_DECK_INIT_039"))
+            message = debug_error_message(e, t("UI_DECK_INIT_039"), include_details=True)
             QMessageBox.critical(
                 self,
                 t("UI_DECK_INIT_040"),

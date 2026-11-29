@@ -1,6 +1,7 @@
 {
   "Default0": "Insert English Text Here",
   "locale_display_name": "English (US)",
+  "desktop_shortcut":"NMS Exosuit Companion",
   "INSTALL_001": "ERROR: {desc} failed.\n{error})",
   "INSTALL_002": "--- Installation Mode ---\nAuto Mode   : Installs everything and skips already-completed steps. (Recommended)\nGuided Mode : Prompts before each step so you can manually skip assets or downloads.",
   "INSTALL_003": "Run in Auto Mode? [Y/n]:",
@@ -85,5 +86,6 @@
   "INSTALL_082": "Create Desktop Shortcut",
   "INSTALL_083": "Desktop Fast-Boot Shortcut",
   "INSTALL_084": "Setup complete. Go play!",
+  "INSTALL_085": "ERROR: Unknown installer resume mode: {mode}",
   "EOF": "Because the last entry requires no comma. Do not copy paste this line as a template for new localization phrases"
 }
