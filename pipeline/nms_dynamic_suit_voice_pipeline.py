@@ -15,7 +15,7 @@ def watch_wems(engine, config, console_pipe=None):
     # --- PHASE 1: Initialize Kokoro-TTS Engine ---
     if not engine.running:
         return
-    engine.update_statust("PIPELINE_NOTIFICATION_002")
+    engine.update_status("PIPELINE_NOTIFICATION_002")
 
     qce = QuickCacheEngine(config)
 
@@ -33,7 +33,7 @@ def watch_wems(engine, config, console_pipe=None):
     # --- PHASE 2: Initialize Llama-cpp Core Engine weights ---
     if not engine.running:
         return
-    engine.update_statust("PIPELINE_NOTIFICATION_003")
+    engine.update_status("PIPELINE_NOTIFICATION_003")
 
     from llama_cpp import Llama
     if not engine.running:
@@ -49,7 +49,7 @@ def watch_wems(engine, config, console_pipe=None):
     # --- PHASE 3: Verify Filesystem Watches ---
     if not engine.running:
         return
-    engine.update_statust("PIPELINE_NOTIFICATION_004")
+    engine.update_status("PIPELINE_NOTIFICATION_004")
     mod_dir = config.mod_dir
     if not mod_dir or not mod_dir.exists():
         raise FileNotFoundError(f"Mod directory does not exist: {mod_dir}")
