@@ -319,7 +319,7 @@
   "PIPELINE_NOTIFICATION_002": "Kokoro TTS Engine yIlo'",
   "PIPELINE_NOTIFICATION_003": "Local AI yIlo'",
   "PIPELINE_NOTIFICATION_004": "Hegh 'Iw yIbeH",
-  "PIPELINE_NOTIFICATION_005": "[WATCHER CORE]: Level-1 Oplock qul {len(tracked_ids)} ghom",
+  "PIPELINE_NOTIFICATION_005": "[WATCHER CORE]: Level-1 Oplock qul {count} ghom",
   "PIPELINE_NOTIFICATION_006": "[KERNEL INTERCEPT]: Oplock tripwire Qotlh: {wem_id}.wem",
   "PIPELINE_NOTIFICATION_007": "[FILESYSTEM SWAP]: chu' ghom lI': {wem_id}.wem",
   "PIPELINE_NOTIFICATION_008": "[CACHE REPLENISH]: pIm ghom yIghuS: {wem_id}",

@@ -319,7 +319,7 @@
   "PIPELINE_NOTIFICATION_002": "正在加载 Kokoro TTS 引擎",
   "PIPELINE_NOTIFICATION_003": "正在加载本地 AI",
   "PIPELINE_NOTIFICATION_004": "正在校验目录",
-  "PIPELINE_NOTIFICATION_005": "[监视器核心]：已针对 {len(tracked_ids)} 个语音资源启动聚焦一级机会锁（Oplock）监视器",
+  "PIPELINE_NOTIFICATION_005": "[监视器核心]：已针对 {count} 个语音资源启动聚焦一级机会锁（Oplock）监视器",
   "PIPELINE_NOTIFICATION_006": "[内核拦截]：文件音轨触发机会锁绊线：{wem_id}.wem",
   "PIPELINE_NOTIFICATION_007": "[文件系统替换]：已为 {wem_id}.wem 部署全新变体音轨",
   "PIPELINE_NOTIFICATION_008": "[缓存补充]：正在为 ID {wem_id} 排队预生成语音任务",

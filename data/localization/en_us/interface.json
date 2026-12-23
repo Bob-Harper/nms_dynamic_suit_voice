@@ -321,7 +321,7 @@
   "PIPELINE_NOTIFICATION_002": "Loading Kokoro TTS Engine",
   "PIPELINE_NOTIFICATION_003": "Loading Local AI",
   "PIPELINE_NOTIFICATION_004": "Verifying Directories",
-  "PIPELINE_NOTIFICATION_005": "[WATCHER CORE]: Focused Level-1 Oplock watcher across {len(tracked_ids)} voice assets",
+  "PIPELINE_NOTIFICATION_005": "[WATCHER CORE]: Focused Level-1 Oplock watcher across {count} voice assets",
   "PIPELINE_NOTIFICATION_006": "[KERNEL INTERCEPT]: Oplock tripwire snapped on file track: {wem_id}.wem",
   "PIPELINE_NOTIFICATION_007": "[FILESYSTEM SWAP]: Deployed fresh variation track for {wem_id}.wem",
   "PIPELINE_NOTIFICATION_008": "[CACHE REPLENISH]: Queueing up look-ahead voice generation job for ID: {wem_id}",

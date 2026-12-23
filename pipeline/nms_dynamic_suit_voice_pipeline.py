@@ -45,7 +45,7 @@ def watch_wems(engine, config):
     ]
 
     watcher.set_target(mod_dir, tracked_ids)
-    print(t("PIPELINE_NOTIFICATION_005", tracked_ids=tracked_ids))
+    print(t("PIPELINE_NOTIFICATION_005", count=len(tracked_ids)))
 
     while engine.running:
         try:
