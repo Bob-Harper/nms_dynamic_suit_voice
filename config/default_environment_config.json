@@ -8,7 +8,8 @@
         "tts_base_dir": "assets/weights",
         "icon_image": "assets/nms_dsv.png",
         "debug_reports_label": "logs/debug_reports.jsonl",
-        "llm_prompting_config": "data/llm_prompting.json"
+        "llm_prompting_config": "data/llm_prompting.json",
+        "procedural_data": "data/procedural/consolidated.json"
     },
     "runtime": {
         "check_interval": 0.1,
@@ -24,8 +25,7 @@
         "wav2wem_assets_path": "assets/wav2wem/assets/"
     },
     "model_url": {
-        "tts_base_url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1",
-        "qwen3_4b_q8_0": "https://huggingface.co/Qwen/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q8_0.gguf"
+        "tts_base_url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1"
     },
     "updates": {
         "enabled": true,
@@ -36,8 +36,8 @@
         "name": "NMS Dynamic Suit Voice",
         "base_url": "https://github.com/Bob-Harper/nms_dynamic_suit_voice",
         "support": "issues",
-        "version": "1.4.6",
-        "release_major": "NEXUS",
-        "release_minor": "BABELFISH"
+        "version": "2.0.0",
+        "release_major": "PROCEDURAL",
+        "release_minor": "OTTER"
     }
 }

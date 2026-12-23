@@ -1,1444 +1,1376 @@
 {
-    "774834164": {
-        "Filename": "774834164.WEM",
-        "Transcription": "Weather Update - Storm Clearing",
-        "Category": "Local Hazards",
-        "Intent": "A storm is ending, and weather conditions will soon return to normal in the local area.",
-        "Used": "Yes"
-    },
-    "1032826641": {
-        "Filename": "1032826641.WEM",
-        "Transcription": "Weather Update - Incoming Storm",
-        "Category": "Local Hazards",
-        "Intent": "A storm front will arrive at {name}'s location very soon.",
-        "Used": "Yes"
-    },
-    "105331281": {
-        "Filename": "105331281.WEM",
-        "Transcription": "Component Repaired",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s damaged equipment component has been successfully repaired.",
-        "Used": "Yes"
-    },
-    "792296351": {
-        "Filename": "792296351.WEM",
-        "Transcription": "Technology Recharged",
-        "Category": "Equipment Recharge",
-        "Intent": "A technology module has been recharged, and is now functioning normally and ready for immediate use.",
-        "Used": "Yes"
-    },
-    "43830316": {
-        "Filename": "43830316.WEM",
-        "Transcription": "Technology Repaired",
-        "Category": "Equipment Status",
-        "Intent": "Repairs have been completed on a damaged piece of {name}'s installed equipment.",
-        "Used": "Yes"
-    },
-    "757274367": {
-        "Filename": "757274367.WEM",
-        "Transcription": "Technology Installed",
-        "Category": "Equipment Status",
-        "Intent": "A new technology module has been successfully installed by {name}.",
-        "Used": "Yes"
-    },
-    "976899439": {
-        "Filename": "976899439.WEM",
-        "Transcription": "Extreme Night Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "{name} has encountered extremely hazardous conditions during the night cycle, posing a threat to  life support and safety.",
-        "Used": "Yes"
-    },
-    "570428671": {
-        "Filename": "570428671.WEM",
-        "Transcription": "Extreme Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "Local conditions have escalated in intensity to extremely hazardous levels, posing risks to {name}'s health and equipment.",
-        "Used": "Yes"
-    },
-    "711767177": {
-        "Filename": "711767177.wem",
-        "Transcription": "Civilian Freighter under attack",
-        "Category": "Freighter Combat",
-        "Intent": "A civilian freighter’s shields are down. The hull is now directly exposed.",
-        "Used": "Yes"
-    },
-    "330331555": {
-        "Filename": "330331555.WEM",
-        "Transcription": "Income Received",
-        "Category": "Increased Funds",
-        "Intent": "Funds have been received.",
-        "Used": "Yes"
-    },
-    "647699088": {
-        "Filename": "647699088.WEM",
-        "Transcription": "Extreme Heat: Critical",
-        "Category": "Severe Heat",
-        "Intent": "unable to cope with critical heat conditions. Continued exposure will result in total destruction of the suit, and complete carbonization of its biological contents.",
-        "Used": "Yes"
-    },
-    "980411923": {
-        "Filename": "980411923.WEM",
-        "Transcription": "Product Received",
-        "Category": "Item Inventory",
-        "Intent": "A product or item has been delivered and added to inventory.",
-        "Used": "Yes"
-    },
-    "383184645": {
-        "Filename": "383184645.WEM",
-        "Transcription": "Inventory Full",
-        "Category": "Item Inventory",
-        "Intent": "The inventory space is completely full, preventing additional item storage.",
-        "Used": "Yes"
-    },
-    "1023688906": {
-        "Filename": "1023688906.WEM",
-        "Transcription": "Collectible Received",
-        "Category": "Item Inventory",
-        "Intent": "A single item intended for personal decoration has been added to inventory.",
-        "Used": "Yes"
-    },
-    "682086836": {
-        "Filename": "682086836.WEM",
-        "Transcription": "Item Received",
-        "Category": "Item Inventory",
-        "Intent": "{name} received an item, which is now added to inventory.",
-        "Used": "Yes"
-    },
-    "985789170": {
-        "Filename": "985789170.WEM",
-        "Transcription": "Product Constructed",
-        "Category": "Item Inventory",
-        "Intent": "The product has been correctly constructed.",
-        "Used": "Yes"
-    },
-    "245522736": {
-        "Filename": "245522736.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "906332741": {
-        "Filename": "906332741.WEM",
-        "Transcription": "Alert: Navigational Data Received",
-        "Category": "Navigation",
-        "Intent": "New navigational data has been received and stored in navigation database.",
-        "Used": "Yes"
-    },
-    "656990144": {
-        "Filename": "656990144.WEM",
-        "Transcription": "Extreme Sentinel Planet",
-        "Category": "Personal Combat",
-        "Intent": "This planet is inhabited by Extremely hostile Sentinel robots that will attack on sight. This is a HOSTILE COMBAT SITUATION. DANGER IS EVER-PRESENT.",
-        "Used": "Yes"
-    },
-    "240393094": {
-        "Filename": "240393094.WEM",
-        "Transcription": "Warning: Sentinel Drones Activated",
-        "Category": "Personal Combat",
-        "Intent": "Multiple hostile drones are converging on {name}'s position.",
-        "Used": "Yes"
-    },
-    "884631197": {
-        "Filename": "884631197.WEM",
-        "Transcription": "Weapon Charge Depleted",
-        "Category": "Personal Combat",
-        "Intent": "{name}'s device has no energy or ammunition left, the tool needs recharging or reloading.",
-        "Used": "Yes"
-    },
-    "386328035": {
-        "Filename": "386328035.WEM",
-        "Transcription": "Hostile Scan Detected",
-        "Category": "Personal Combat",
-        "Intent": "A hostile source is scanning {name}. This is a threat in progress, Urgency required.",
-        "Used": "Yes"
-    },
-    "236472322": {
-        "Filename": "236472322.WEM",
-        "Transcription": "Warning: Sentinel Combat Unit Deployed",
-        "Category": "Personal Combat",
-        "Intent": "An advanced Sentinel enemy unit is hunting {name} due to recent actions.",
-        "Used": "Yes"
-    },
-    "583871976": {
-        "Filename": "583871976.WEM",
-        "Transcription": "Warning: Threat Detected",
-        "Category": "Personal Combat",
-        "Intent": "There is a nearby danger or enemy presence that may threaten {name}'s safety.",
-        "Used": "Yes"
-    },
-    "78601477": {
-        "Filename": "78601477.WEM",
-        "Transcription": "Warning: Sentinel Walker Detected",
-        "Category": "Personal Combat",
-        "Intent": "A hostile large-scale heavily armed and armoured Sentinel unit has been detected approaching {name}'s location.  It's weapons are active and it is scanning.",
-        "Used": "Yes"
-    },
-    "486861530": {
-        "Filename": "486861530.WEM",
-        "Transcription": "Warning: Elite Sentinel Force",
-        "Category": "Personal Combat",
-        "Intent": "A high-level hostile Sentinel unit is approaching, seeking to engage {name} in combat.",
-        "Used": "Yes"
-    },
-    "673620140": {
-        "Filename": "673620140.WEM",
-        "Transcription": "Warning: Sentinels Engaged",
-        "Category": "Personal Combat",
-        "Intent": "{name} is actively in combat with hostile Sentinel units.",
-        "Used": "Yes"
-    },
-    "943635243": {
-        "Filename": "943635243.WEM",
-        "Transcription": "Critical Damage Taken",
-        "Category": "Personal Protection",
-        "Intent": "Significant physical damage has been inflicted on {name}.",
-        "Used": "Yes"
-    },
-    "247183138": {
-        "Filename": "247183138.WEM",
-        "Transcription": "Thermal Protection Falling",
-        "Category": "Personal Hazard Protection",
-        "Intent": "{name}'s Personal temperature shielding is failing, ability to protect against all temperature extremes is compromised.",
-        "Used": "Yes"
-    },
-    "951631813": {
-        "Filename": "951631813.WEM",
-        "Transcription": "Temperature Levels Stabilizing",
-        "Category": "Personal Hazard Protection",
-        "Intent": "The suit's Temperature regulation systems are stabilizing; conditions are now within safe limits for {name}.",
-        "Used": "Yes"
-    },
-    "696022064": {
-        "Filename": "696022064.WEM",
-        "Transcription": "Extreme Radiation Detected",
-        "Category": "Radiation Exposure",
-        "Intent": "Extremely high levels of radiation are detected nearby, requiring {name}'s immediate implementation of protective measures.",
-        "Used": "Yes"
-    },
-    "54980060": {
-        "Filename": "54980060.WEM",
-        "Transcription": "Radiation Protection Falling",
-        "Category": "Radiation Exposure",
-        "Intent": "The suit’s radiation shielding is degrading, {name}'s survival is increasingly vulnerable.",
-        "Used": "Yes"
-    },
-    "330757140": {
-        "Filename": "330757140.WEM",
-        "Transcription": "Hostile Ships Defeated",
-        "Category": "Starship Combat",
-        "Intent": "{name} survived a starship battle.  Well done.",
-        "Used": "Yes"
-    },
-    "968718536": {
-        "Filename": "968718536.WEM",
-        "Transcription": "Hostile Ships Approaching",
-        "Category": "Starship Combat",
-        "Intent": "Hostile starships are approaching, their weapons are armed and ready.",
-        "Used": "Yes"
-    },
-    "797567920": {
-        "Filename": "797567920.WEM",
-        "Transcription": "Toxic Protection Falling",
-        "Category": "Toxic Hazard",
-        "Intent": "Toxic shielding is weakening; imminent direct exposure to ambient poisons.",
-        "Used": "Yes"
-    },
-    "666": {
-        "Filename": "666.WEM",
-        "Transcription": "Mandatory Test",
-        "Category": "_Debugging",
-        "Intent": "WEM id's beyond this point are not 100% confirmed as used in game.",
-        "Used": "No"
-    },
-    "76438123": {
-        "Filename": "76438123.WEM",
-        "Transcription": "Extreme Cold: Critical",
-        "Category": "Severe Cold",
-        "Intent": "Extreme cold is critically impacting {name}'s protective capabilities, potentially depleting life support resources rapidly.",
-        "Used": "Yes"
-    },
-    "56102735": {
-        "Filename": "56102735.WEM",
-        "Transcription": "Danger: Critical Hypothermia",
-        "Category": "Severe Cold",
-        "Intent": "Extreme cold conditions have overwhelmed the life support system, and hypothermia has begun, failure to address this may be fatal.",
-        "Used": "Yes"
-    },
-    "968836370": {
-        "Filename": "968836370.WEM",
-        "Transcription": "Extreme Cold Damage Detected",
-        "Category": "Severe Cold",
-        "Intent": "Serious damage is being inflicted to {name} due to exposure to extreme cold.",
-        "Used": "Yes"
-    },
-    "223423849": {
-        "Filename": "223423849.WEM",
-        "Transcription": "Discovery Uploaded",
-        "Category": "Discovery",
-        "Intent": "{name}'s discovery has been uploaded to the galactic network.",
-        "Used": "Yes"
-    },
-    "263752892": {
-        "Filename": "263752892.WEM",
-        "Transcription": "Home Planet Claimed",
-        "Category": "Discovery",
-        "Intent": "{name} has officially claimed a planet as a new home base.",
-        "Used": "No"
-    },
-    "497090550": {
-        "Filename": "497090550.WEM",
-        "Transcription": "Discovery Uploaded",
-        "Category": "Discovery",
-        "Intent": "{name}'s discovery has been uploaded to the galactic network, and a reward for the discovery has been issued.",
-        "Used": "No"
-    },
-    "682556976": {
-        "Filename": "682556976.WEM",
-        "Transcription": "New Planet Analyzed",
-        "Category": "Discovery",
-        "Intent": "A new planet has been analyzed and the data recorded in {name}'s personal archives.",
-        "Used": "No"
-    },
-    "685057897": {
-        "Filename": "685057897.WEM",
-        "Transcription": "Discovery Uploaded",
-        "Category": "Discovery",
-        "Intent": "{name}'s discovery is uploaded and now pending peer review by the galactic scientific community.",
-        "Used": "Yes"
-    },
-    "760990899": {
-        "Filename": "760990899.WEM",
-        "Transcription": "Home Planet Established",
-        "Category": "Discovery",
-        "Intent": "A new planet has been successfully surveyed and established as {name}'s home.",
-        "Used": "No"
-    },
-    "990719346": {
-        "Filename": "990719346.WEM",
-        "Transcription": "New System Discovered",
-        "Category": "Discovery",
-        "Intent": "{name} has successfully discovered a previously uncharted star system.",
-        "Used": "No"
-    },
-    "1010781808": {
-        "Filename": "1010781808.WEM",
-        "Transcription": "Discovery Uploaded",
-        "Category": "Discovery",
-        "Intent": "A new discovery has been successfully uploaded by {name} to the official galactic survey network, allowing others across the galaxy to access and review the data.",
-        "Used": "Yes"
-    },
-    "27999850": {
-        "Filename": "27999850.WEM",
-        "Transcription": "Shield Protection Falling",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s personal protective energy shield is failing due to continuous damage.",
-        "Used": "Yes"
-    },
-    "67834502": {
-        "Filename": "67834502.WEM",
-        "Transcription": "Shields Down",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s personal protective energy shield has failed entirely.",
-        "Used": "Yes"
-    },
-    "272020218": {
-        "Filename": "272020218.WEM",
-        "Transcription": "Shield Down",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s protective energy shield systems are offline due to complete energy depletion. Defensive capability is lost.",
-        "Used": "Yes"
-    },
-    "394683190": {
-        "Filename": "394683190.WEM",
-        "Transcription": "Shield Down",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s personal protective energy shield has failed due to taking damage.",
-        "Used": "Yes"
-    },
-    "468585602": {
-        "Filename": "468585602.WEM",
-        "Transcription": "Shield Down",
-        "Category": "Energy Shield",
-        "Intent": "Energy levels of {name}'s personal protective energy shield are severely depleted. Immediate Recharge is required in order to restore full function.",
-        "Used": "Yes"
-    },
-    "691940593": {
-        "Filename": "691940593.WEM",
-        "Transcription": "Shield Protection Stabilizing",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s energy shield is recovering from recent damage and field stabilization is underway.",
-        "Used": "Yes"
-    },
-    "781094525": {
-        "Filename": "781094525.WEM",
-        "Transcription": "Danger: Shield Compromised",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s kinetic energy shield has failed and can no longer negate or reduce physical injury.",
-        "Used": "Yes"
-    },
-    "871932351": {
-        "Filename": "871932351.WEM",
-        "Transcription": "Shield Down",
-        "Category": "Energy Shield",
-        "Intent": "Inflicted damage has entirely destroyed {name}'s personal energy shield integrity.",
-        "Used": "Yes"
-    },
-    "623058381": {
-        "Filename": "623058381.WEM",
-        "Transcription": "Shield Down",
-        "Category": "Energy Shield",
-        "Intent": "{name}'s personal energy shield has ceased functioning due to lack of power.",
-        "Used": "Yes"
-    },
-    "351875919": {
-        "Filename": "351875919.WEM",
-        "Transcription": "Delve Limit Reached",
-        "Category": "Local Hazards",
-        "Intent": "{name}'s portable mining equipment has reached a physical limit imposed by gravitational forces. Deeper  excavation is impossible.",
-        "Used": "No"
-    },
-    "863051935": {
-        "Filename": "863051935.WEM",
-        "Transcription": "Extreme Hazard Planet",
-        "Category": "Local Hazards",
-        "Intent": "The planet currently being explored by {name} presents multiple types of extreme hazards.",
-        "Used": "Yes"
-    },
-    "117536789": {
-        "Filename": "117536789.WEM",
-        "Transcription": "Additional Resources Required",
-        "Category": "Equipment Status",
-        "Intent": "Additional resources are needed by {name} to build the desired item.",
-        "Used": "No"
-    },
-    "260557941": {
-        "Filename": "260557941.wem",
-        "Transcription": "Backup generators online",
-        "Category": "Equipment Status",
-        "Intent": "Backup generators have been engaged.",
-        "Used": "No"
-    },
-    "299876357": {
-        "Filename": "299876357.WEM",
-        "Transcription": "Freighter Acquired",
-        "Category": "Equipment Status",
-        "Intent": "{name} has acquired a new freighter.  It is in poor condition, requiring maintenance and repair.",
-        "Used": "No"
-    },
-    "315361790": {
-        "Filename": "315361790.WEM",
-        "Transcription": "Multi-Tool Charge Depleted",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s Multi-tool power is completely depleted. Explain this, and provide a recommendation to monitor power levels more closely while using the equipment to avoid shutdown during operation.",
-        "Used": "Yes"
-    },
-    "337859118": {
-        "Filename": "337859118.WEM",
-        "Transcription": "Base Computer Online",
-        "Category": "Equipment Status",
-        "Intent": "The computer for the new base is online and operational. The full build menu is now accessible.",
-        "Used": "No"
-    },
-    "353234571": {
-        "Filename": "353234571.WEM",
-        "Transcription": "New Weapon Available",
-        "Category": "Equipment Status",
-        "Intent": "A new weapon has become available for {name}'s use, and may be retrieved when desired.",
-        "Used": "No"
-    },
-    "370738335": {
-        "Filename": "370738335.wem",
-        "Transcription": "Emergency damage recovery system engaged",
-        "Category": "Equipment Status",
-        "Intent": "Severe damage has been sustained by {name}'s equipment, and automated repair systems are now active.",
-        "Used": "No"
-    },
-    "425064686": {
-        "Filename": "425064686.WEM",
-        "Transcription": "Arial Propulsion Jet Pack Online",
-        "Category": "Equipment Status",
-        "Intent": "The jetpack has passed all status checks and is fully operational. Flight control systems have been linked to the Suit subsystems.",
-        "Used": "Yes"
-    },
-    "462791110": {
-        "Filename": "462791110.wem",
-        "Transcription": "Welcome home, Commander",
-        "Category": "Equipment Status",
-        "Intent": "{name} has arrived at a safe location.",
-        "Used": "No"
-    },
-    "474358890": {
-        "Filename": "474358890.WEM",
-        "Transcription": "New Freighter Acquired",
-        "Category": "Equipment Status",
-        "Intent": "a new freighter in poor condition has been acquired by {name}.",
-        "Used": "No"
-    },
-    "487034870": {
-        "Filename": "487034870.WEM",
-        "Transcription": "Internal View Selected",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s first-person camera view of the suit or vehicle has been engaged.",
-        "Used": "No"
-    },
-    "496984207": {
-        "Filename": "496984207.WEM",
-        "Transcription": "Technology Offline",
-        "Category": "Equipment Status",
-        "Intent": "A component of {name}'s suit or equipment has been damaged and is now offline.",
-        "Used": "No"
-    },
-    "589305615": {
-        "Filename": "589305615.WEM",
-        "Transcription": "Shield Kinetic System Online",
-        "Category": "Equipment Status",
-        "Intent": "{name} Has gained full consciousness. The suit’s protective kinetic shield subsystem has been activated.",
-        "Used": "Yes"
-    },
-    "634281443": {
-        "Filename": "634281443.WEM",
-        "Transcription": "Commencing Atlas System Suit Initialization",
-        "Category": "Equipment Status",
-        "Intent": "It is time for {name} to wake up.  The Atlas Suit and AI companion are initializing and running self-diagnostic processes to prepare for user integration.",
-        "Used": "Yes"
-    },
-    "639001585": {
-        "Filename": "639001585.WEM",
-        "Transcription": "Suit Power Cells Depleted",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s suit has exhausted its power reserves, rendering most functions inactive until recharged.",
-        "Used": "Yes"
-    },
-    "770752691": {
-        "Filename": "770752691.WEM",
-        "Transcription": "Scanner Damaged Repair Required",
-        "Category": "Equipment Status",
-        "Intent": "The scanner has been rendered inoperable; {name} must initiate repairs to restore functionality.",
-        "Used": "No"
-    },
-    "781458145": {
-        "Filename": "781458145.WEM",
-        "Transcription": "Equipment Damaged",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s equipment has sustained significant damage, causing some systems or functions to be impaired or offline. Repairs or recalibration are required.",
-        "Used": "No"
-    },
-    "911633476": {
-        "Filename": "911633476.WEM",
-        "Transcription": "Initialization Sequence Complete",
-        "Category": "Equipment Status",
-        "Intent": "Startup routine completed; suit interface and systems are now online, and ready for {name} to engage in decision making tasks.",
-        "Used": "Yes"
-    },
-    "929033162": {
-        "Filename": "929033162.WEM",
-        "Transcription": "Device Critically Damaged",
-        "Category": "Equipment Status",
-        "Intent": "One or more critical components of {name}'s currently equipped tool are severely damaged, impairing its function. Repair or replacement is required to restore full operation.",
-        "Used": "No"
-    },
-    "934987809": {
-        "Filename": "934987809.WEM",
-        "Transcription": "No Active Technology in Multi Tool",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s multitool has no active modules or usable systems. There is a total lack of function.",
-        "Used": "No"
-    },
-    "935180311": {
-        "Filename": "935180311.WEM",
-        "Transcription": "New Ship Now Available",
-        "Category": "Equipment Status",
-        "Intent": "A new starship is available for {name} to acquire.",
-        "Used": "No"
-    },
-    "1006934470": {
-        "Filename": "1006934470.WEM",
-        "Transcription": "Multi Tool And Mining Laser Attachment Operational",
-        "Category": "Equipment Status",
-        "Intent": "{name}'s multi-tool and mining laser attachment are fully operational and ready for use.",
-        "Used": "Yes"
-    },
-    "1037434146": {
-        "Filename": "1037434146.WEM",
-        "Transcription": "External View Selected",
-        "Category": "Equipment Status",
-        "Intent": "Switched to external camera view, offering a perspective outside of {name}'s suit or current vehicle.",
-        "Used": "No"
-    },
-    "1038991804": {
-        "Filename": "1038991804.WEM",
-        "Transcription": "New Technology Discovered",
-        "Category": "Equipment Status",
-        "Intent": "a new piece of technology has been obtained. Blueprint scans are added to {name}'s personal database and may be accessed at any time for review.",
-        "Used": "Yes"
-    },
-    "29330265": {
-        "Filename": "29330265.WEM",
-        "Transcription": "Extreme Water Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "{name}'s exposure to extreme water conditions while immersed may lead to impaired functionality and bodily harm.",
-        "Used": "Yes"
-    },
-    "152151960": {
-        "Filename": "152151960.WEM",
-        "Transcription": "Extreme Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "Local conditions are exceeding the suit's rated safety limits, escalating the risks to {name}'s health and equipment.",
-        "Used": "Yes"
-    },
-    "213575654": {
-        "Filename": "213575654.WEM",
-        "Transcription": "Extreme Subterranean Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "{name} has encountered extremely hazardous underground conditions that exceed safe limits and may impact equipment or safety.",
-        "Used": "Yes"
-    },
-    "489352730": {
-        "Filename": "489352730.WEM",
-        "Transcription": "Extreme Water Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "{name}'s exposure to extreme water conditions while immersed may lead to unpleasant consequences.",
-        "Used": "Yes"
-    },
-    "653680659": {
-        "Filename": "653680659.WEM",
-        "Transcription": "Extreme Subterranean Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "There are hazardous subterranean conditions that could compromise {name}'s life expectancy.",
-        "Used": "Yes"
-    },
-    "733521599": {
-        "Filename": "733521599.WEM",
-        "Transcription": "Extreme Night Conditions Detected",
-        "Category": "Extreme Conditions",
-        "Intent": "Extreme night-time hazards have been detected, which may threaten {name}'s suit integrity and safety.",
-        "Used": "Yes"
-    },
-    "160765928": {
-        "Filename": "160765928.wem",
-        "Transcription": "Civilian freighter destroyed",
-        "Category": "Freighter Destroyed",
-        "Intent": "A civilian freighter has been destroyed by hostile pirate forces. No life signs remain. The destruction is confirmed.",
-        "Used": "Yes"
-    },
-    "954591441": {
-        "Filename": "954591441.wem",
-        "Transcription": "Pirate engines neutralized",
-        "Category": "Dreadnought Disabled",
-        "Intent": "The engines of a pirate Dreadnought have been disabled, leaving it unable to maneuver.",
-        "Used": "Yes"
-    },
-    "278919221": {
-        "Filename": "278919221.wem",
-        "Transcription": "Hyperdrive damage is critical",
-        "Category": "Dreadnought Departure",
-        "Intent": "A critically damaged pirate Dreadnought is trying to start their warp engines to make an uncontrolled emergency warp jump which will risk destruction of the ship.",
-        "Used": "Yes"
-    },
-    "311554138": {
-        "Filename": "311554138.WEM",
-        "Transcription": "Freighter Warp Initiated",
-        "Category": "Dreadnought Departure",
-        "Intent": "A pirate Dreadnought is preparing to leave the battle.",
-        "Used": "Yes"
-    },
-    "48466939": {
-        "Filename": "48466939.WEM",
-        "Transcription": "Freighter Warp Initiated",
-        "Category": "Dreadnought Departure",
-        "Intent": "A pirate Dreadnought is preparing to leave the battle.",
-        "Used": "Yes"
-    },
-    "565386800": {
-        "Filename": "565386800.WEM",
-        "Transcription": "Freighter Warp Initiated",
-        "Category": "Dreadnought Departure",
-        "Intent": "A pirate Dreadnought is preparing to leave the battle.",
-        "Used": "Yes"
-    },
-    "597203928": {
-        "Filename": "597203928.WEM",
-        "Transcription": "Freighter Warp Initiated",
-        "Category": "Dreadnought Departure",
-        "Intent": "A pirate Dreadnought is preparing to leave the battle.",
-        "Used": "Yes"
-    },
-    "543874217": {
-        "Filename": "543874217.WEM",
-        "Transcription": "Danger: Heat Levels Critical",
-        "Category": "Severe Heat",
-        "Intent": "Critical heat levels have bypassed {name}'s protective systems, resulting in life-threatening high temperatures.",
-        "Used": "Yes"
-    },
-    "580370729": {
-        "Filename": "580370729.WEM",
-        "Transcription": "Extreme Heat Damage Detected",
-        "Category": "Severe Heat",
-        "Intent": "Extreme heat damage has been detected; failure to mitigate this will cause {name} severe harm, possibly fatal.",
-        "Used": "Yes"
-    },
-    "303147008": {
-        "Filename": "303147008.WEM",
-        "Transcription": "Funds Depleted",
-        "Category": "Insufficient Funds",
-        "Intent": "no Funds available, current balance is zero.",
-        "Used": "Yes"
-    },
-    "911201958": {
-        "Filename": "911201958.WEM",
-        "Transcription": "Insufficient Funds",
-        "Category": "Insufficient Funds",
-        "Intent": "The amount of Funds on hand are insufficient for {name} to complete the requested purchase.",
-        "Used": "Yes"
-    },
-    "780959188": {
-        "Filename": "780959188.WEM",
-        "Transcription": "Inventory Full",
-        "Category": "Item Inventory",
-        "Intent": "The inventory space is completely full, preventing additional item storage.",
-        "Used": "Yes"
-    },
-    "159011641": {
-        "Filename": "159011641.WEM",
-        "Transcription": "Transferred",
-        "Category": "Item Inventory",
-        "Intent": "An inventory item has been moved from slot or container to another slot or container.",
-        "Used": "No"
-    },
-    "200893742": {
-        "Filename": "200893742.WEM",
-        "Transcription": "No Free Slots In Ship Inventory",
-        "Category": "Item Inventory",
-        "Intent": "The ship's inventory is full. No additional items can be stored until space is cleared.",
-        "Used": "Yes"
-    },
-    "431813574": {
-        "Filename": "431813574.WEM",
-        "Transcription": "Inventory Contents Transferred",
-        "Category": "Item Inventory",
-        "Intent": "Selected inventory contents have been moved to a new storage location or compartment.",
-        "Used": "No"
-    },
-    "665195778": {
-        "Filename": "665195778.WEM",
-        "Transcription": "New Inventory Slots Available",
-        "Category": "Item Inventory",
-        "Intent": "Additional inventory slots have been installed in the suit, increasing carrying capacity.",
-        "Used": "No"
-    },
-    "750398819": {
-        "Filename": "750398819.WEM",
-        "Transcription": "Product Transferred",
-        "Category": "Item Inventory",
-        "Intent": "An item has been moved from one inventory container to another.",
-        "Used": "No"
-    },
-    "769144390": {
-        "Filename": "769144390.WEM",
-        "Transcription": "Insufficient Resources",
-        "Category": "Item Inventory",
-        "Intent": "{name} attempted an action requiring resources not currently possessed in sufficient quantity.",
-        "Used": "Yes"
-    },
-    "925087453": {
-        "Filename": "925087453.WEM",
-        "Transcription": "Element Resources Successfully Transferred To Ship Inventory",
-        "Category": "Item Inventory",
-        "Intent": "Selected resources have been successfully transferred to ship cargo hold.",
-        "Used": "Yes"
-    },
-    "969545875": {
-        "Filename": "969545875.WEM",
-        "Transcription": "Element Resources Successfully Transferred",
-        "Category": "Item Inventory",
-        "Intent": "Selected inventory items have been successfully transferred to an alternate unspecified storage space.",
-        "Used": "Yes"
-    },
-    "28276028": {
-        "Filename": "28276028.WEM",
-        "Transcription": "Life Support Critical",
-        "Category": "Life Support",
-        "Intent": "Life support power has dropped to critical levels, risking imminent shutdown of suit systems, loss of equipment functions, and biological demise.",
-        "Used": "Yes"
-    },
-    "808789373": {
-        "Filename": "808789373.WEM",
-        "Transcription": "Life Support Systems Activated",
-        "Category": "Life Support",
-        "Intent": "Life support systems have activated and registered a bio-signature. Entity's preferred designation is logged as '{name}'.",
-        "Used": "Yes"
-    },
-    "825969836": {
-        "Filename": "825969836.WEM",
-        "Transcription": "Life Support Power Low",
-        "Category": "Life Support",
-        "Intent": "Life support power is significantly depleted. Failure to take corrective action will result in recalculation of expiration date of the suit's biological contents.",
-        "Used": "Yes"
-    },
-    "865668553": {
-        "Filename": "865668553.wem",
-        "Transcription": "Life support level falling",
-        "Category": "Life Support",
-        "Intent": "Life support power is dangerously low and must be restored to prevent {name}'s death.",
-        "Used": "Yes"
-    },
-    "1061736374": {
-        "Filename": "1061736374.WEM",
-        "Transcription": "Life Support Offline",
-        "Category": "Life Support",
-        "Intent": "Life support systems are now offline, and suit systems are beginning a shut down sequence. If this sequence completes, it will be very difficult for {name} to remain conscious.",
-        "Used": "Yes"
-    },
-    "449779025": {
-        "Filename": "449779025.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "389592073": {
-        "Filename": "389592073.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "241169623": {
-        "Filename": "241169623.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "672799524": {
-        "Filename": "672799524.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "167092968": {
-        "Filename": "167092968.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "4494640": {
-        "Filename": "4494640.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "45779246": {
-        "Filename": "45779246.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "695050944": {
-        "Filename": "695050944.WEM",
-        "Transcription": "Incoming Missiles Destroyed",
-        "Category": "Missile Destroyed",
-        "Intent": "All launched hostile missiles have been destroyed.",
-        "Used": "Yes"
-    },
-    "459254064": {
-        "Filename": "459254064.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "80959229": {
-        "Filename": "80959229.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "776652442": {
-        "Filename": "776652442.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "972765308": {
-        "Filename": "972765308.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "756031301": {
-        "Filename": "756031301.WEM",
-        "Transcription": "Enemy Missile Incoming",
-        "Category": "Missile Launch",
-        "Intent": "A hostile missile has been launched at a civilian freighter.",
-        "Used": "Yes"
-    },
-    "126319994": {
-        "Filename": "126319994.WEM",
-        "Transcription": "Secure Transmission Module Located",
-        "Category": "Navigation",
-        "Intent": "A communications module has been found and its data is being downloaded to {name}'s navigation system.",
-        "Used": "Yes"
-    },
-    "243520476": {
-        "Filename": "243520476.WEM",
-        "Transcription": "Orbital Station Coordinates Received",
-        "Category": "Navigation",
-        "Intent": "New coordinates for a previously unvisited orbital station have been uploaded to {name}'s navigation system.",
-        "Used": "Yes"
-    },
-    "288672024": {
-        "Filename": "288672024.WEM",
-        "Transcription": "Distress Signal Detected",
-        "Category": "Navigation",
-        "Intent": "navigation computer has detected and traced a distress signal from another entity. Coordinates of the signal’s origin have been added to {name}'s navigation database for potential response.",
-        "Used": "Yes"
-    },
-    "334124591": {
-        "Filename": "334124591.WEM",
-        "Transcription": "Base Out Of Range",
-        "Category": "Navigation",
-        "Intent": "{name} is outside the legally claimed region boundaries of the current base. Outside the base there are a only a handful of small portable items availabe to be constructed and placed.",
-        "Used": "No"
-    },
-    "436192208": {
-        "Filename": "436192208.WEM",
-        "Transcription": "Starship Signal Detected",
-        "Category": "Navigation",
-        "Intent": "A signal has been detected that may be of interest, it appears to match a standard starship distress frequency. Navigation coordinates are marked for {name} to investigate.",
-        "Used": "Yes"
-    },
-    "545382948": {
-        "Filename": "545382948.WEM",
-        "Transcription": "Sigil Trait Module Located",
-        "Category": "Navigation",
-        "Intent": "A rare upgrade module relevant to Sigil Traits has been found, it awaits interaction.",
-        "Used": "No"
-    },
-    "705081998": {
-        "Filename": "705081998.wem",
-        "Transcription": "Anomaly detected",
-        "Category": "Navigation",
-        "Intent": "There is an unusual phenomenon detected nearby that {name}'s may find worth investigating.",
-        "Used": "No"
-    },
-    "906001973": {
-        "Filename": "906001973.WEM",
-        "Transcription": "Jumping",
-        "Category": "Navigation",
-        "Intent": "The hyperspace jump is currently underway. Unpleasant physical sensations such as dizziness or nausea as a result of visual or sensory distortions is absolutely normal, but it may be difficult to resist succumbing to the effects.",
-        "Used": "No"
-    },
-    "965460983": {
-        "Filename": "965460983.WEM",
-        "Transcription": "Out Of Range: Return To Base",
-        "Category": "Navigation",
-        "Intent": "{name} is outside of the current base's functional area. Most construction opportunities are disabled outside the base boundary.",
-        "Used": "No"
-    },
-    "64910055": {
-        "Filename": "64910055.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name} is acting irrationally or unsustainably.",
-        "Used": "Yes"
-    },
-    "178898599": {
-        "Filename": "178898599.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name} may want to reconsider recent choices, negative consequences may follow if insistence on continuing with current actions.",
-        "Used": "Yes"
-    },
-    "205192151": {
-        "Filename": "205192151.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name}'s current choice of action is not recommended, and may be dangerous or inefficient.",
-        "Used": "Yes"
-    },
-    "225625917": {
-        "Filename": "225625917.WEM",
-        "Transcription": "Objective Complete",
-        "Category": "Notification",
-        "Intent": "{name}'s mission or assigned task has been successfully completed. A suggestion to partake of a self administered food reward would be appropriate.",
-        "Used": "Yes"
-    },
-    "284071635": {
-        "Filename": "284071635.WEM",
-        "Transcription": "New Assistant Acquired",
-        "Category": "Notification",
-        "Intent": "A new pilot has joined {name}'s fleet.",
-        "Used": "No"
-    },
-    "328948003": {
-        "Filename": "328948003.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "Continued poor decision making could lead to {name}'s harm or disadvantage.",
-        "Used": "Yes"
-    },
-    "582370014": {
-        "Filename": "582370014.WEM",
-        "Transcription": "Assistant Recruited",
-        "Category": "Notification",
-        "Intent": "A new recruit has joined {name}'s journey.",
-        "Used": "No"
-    },
-    "599588736": {
-        "Filename": "599588736.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name}'s actions may attract unwelcome attention from local authorities.",
-        "Used": "Yes"
-    },
-    "811360087": {
-        "Filename": "811360087.WEM",
-        "Transcription": "New Assistant Recruited",
-        "Category": "Notification",
-        "Intent": "A new intern has been recruited to assist {name}.",
-        "Used": "No"
-    },
-    "1003218333": {
-        "Filename": "1003218333.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "Recommend {name}'s reviewal of immediate surroundings for possible threats.",
-        "Used": "Yes"
-    },
-    "1015651622": {
-        "Filename": "1015651622.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name}'s current behavior may hinder progress or cause problems.",
-        "Used": "Yes"
-    },
-    "228408571": {
-        "Filename": "228408571.WEM",
-        "Transcription": "Warning",
-        "Category": "Notification",
-        "Intent": "{name} should consider disengaging and retreating from the current situation for safety or strategic advantage.",
-        "Used": "Yes"
-    },
-    "512212065": {
-        "Filename": "512212065.WEM",
-        "Transcription": "Oxygen Levels Critical",
-        "Category": "Oxygen Level",
-        "Intent": "{name}'s oxygen supply is nearly depleted, with a corresponding immediate risk of suffocation.",
-        "Used": "Yes"
-    },
-    "768295468": {
-        "Filename": "768295468.WEM",
-        "Transcription": "Danger: Low Oxygen Levels",
-        "Category": "Oxygen Level",
-        "Intent": "{name}'s suit is nearly depleted of breathable oxygen.",
-        "Used": "Yes"
-    },
-    "72116738": {
-        "Filename": "72116738.wem",
-        "Transcription": "Sentinels Arrived",
-        "Category": "Personal Combat",
-        "Intent": "Sentinel enemy units have reached the current location and are preparing to attack {name}.",
-        "Used": "Yes"
-    },
-    "90482995": {
-        "Filename": "90482995.WEM",
-        "Transcription": "Hostiles Approaching",
-        "Category": "Personal Combat",
-        "Intent": "Hostile forces are approaching {name} rapidly. Prepare for confrontation.",
-        "Used": "Yes"
-    },
-    "540684729": {
-        "Filename": "540684729.wem",
-        "Transcription": "Sentinel force deactivated",
-        "Category": "Personal Combat",
-        "Intent": "Hostile Sentinel network in the area is temporarily disabled.",
-        "Used": "Yes"
-    },
-    "306112359": {
-        "Filename": "306112359.WEM",
-        "Transcription": "Damage Sustained",
-        "Category": "Personal Protection",
-        "Intent": "{name}'s  has sustained moderate physical damage.",
-        "Used": "No"
-    },
-    "899320928": {
-        "Filename": "899320928.WEM",
-        "Transcription": "Thermal Protection Offline",
-        "Category": "Personal Hazard Protection",
-        "Intent": "Thermal regulation systems have failed; further exposure to extreme temperatures will negatively affect {name}'s health.",
-        "Used": "Yes"
-    },
-    "28697689": {
-        "Filename": "28697689.WEM",
-        "Transcription": "Radiation Damage Detected",
-        "Category": "Radiation Exposure",
-        "Intent": "Detected exposure to dangerous radiation levels that may severely impact {name}'s long term health.",
-        "Used": "Yes"
-    },
-    "124237937": {
-        "Filename": "124237937.WEM",
-        "Transcription": "Extreme Night Radiation Detected",
-        "Category": "Radiation Exposure",
-        "Intent": "Detection systems have registered extreme radiation levels during the local night cycle.",
-        "Used": "Yes"
-    },
-    "824368356": {
-        "Filename": "824368356.WEM",
-        "Transcription": "Extreme Subterranean Radiation Detected",
-        "Category": "Radiation Exposure",
-        "Intent": "Extremely high subterranean radiation levels have been detected, posing severe risk to {name}'s health and equipment.",
-        "Used": "Yes"
-    },
-    "899453751": {
-        "Filename": "899453751.WEM",
-        "Transcription": "Radiation Leak Detected",
-        "Category": "Radiation Exposure",
-        "Intent": "A nearby source of intense radiation is posing a threat to {name}.",
-        "Used": "Yes"
-    },
-    "53870591": {
-        "Filename": "53870591.WEM",
-        "Transcription": "Radiation Protection Offline",
-        "Category": "Radiation Exposure",
-        "Intent": "{name}'s suit's radiation shielding has completely failed, is now unable to mitigate the effects of radiation exposure.",
-        "Used": "Yes"
-    },
-    "258814940": {
-        "Filename": "258814940.WEM",
-        "Transcription": "Radiation Levels Critical",
-        "Category": "Radiation Exposure",
-        "Intent": "Radiation exposure has reached a critical threshold, {name}'s continued exposure could prove fatal.",
-        "Used": "Yes"
-    },
-    "472945351": {
-        "Filename": "472945351.WEM",
-        "Transcription": "Radiation Protection Stabilizing",
-        "Category": "Radiation Exposure",
-        "Intent": "Radiation protection is returning to normal operational levels.",
-        "Used": "Yes"
-    },
-    "957514183": {
-        "Filename": "957514183.WEM",
-        "Transcription": "Danger: Radiation Breach",
-        "Category": "Radiation Exposure",
-        "Intent": "Radiation shielding has overloaded and failed, increasing risk of irreversible loss of {name}'s biological cohesion.",
-        "Used": "Yes"
-    },
-    "28199458": {
-        "Filename": "28199458.WEM",
-        "Transcription": "Hostile System: Weapons Engaged",
-        "Category": "Starship Combat",
-        "Intent": "Hostile forces have already initiated combat with local defenses in the system prior to arrival, and {name}'s starship has activated combat readiness protocols.",
-        "Used": "Yes"
-    },
-    "49616634": {
-        "Filename": "49616634.wem",
-        "Transcription": "Engaging Attack Ships",
-        "Category": "Starship Combat",
-        "Intent": "Attacking starships have been marked as valid weapon targets by {name}'s combat computer.",
-        "Used": "Yes"
-    },
-    "162710077": {
-        "Filename": "162710077.wem",
-        "Transcription": "Sentinel Starships Inbound",
-        "Category": "Starship Combat",
-        "Intent": "Hostile Sentinel starships are approaching to intercept {name}.",
-        "Used": "Yes"
-    },
-    "205039265": {
-        "Filename": "205039265.WEM",
-        "Transcription": "New Bounty Available",
-        "Category": "Starship Combat",
-        "Intent": "The Mercenary's Guild has detected a threat in this system. A reward is offered for capturing or destroying the rogue pilot.",
-        "Used": "No"
-    },
-    "310439562": {
-        "Filename": "310439562.WEM",
-        "Transcription": "Warning: Sentinel Interceptors Incoming",
-        "Category": "Starship Combat",
-        "Intent": "Sentinel starship reinforcements are inbound to engage {name}.",
-        "Used": "Yes"
-    },
-    "472197709": {
-        "Filename": "472197709.WEM",
-        "Transcription": "Target Acquired",
-        "Category": "Starship Combat",
-        "Intent": "A valid target is now being tracked by {name}'s combat computer.",
-        "Used": "Yes"
-    },
-    "494454783": {
-        "Filename": "494454783.WEM",
-        "Transcription": "Pirate Ship At Large: Bounty Available",
-        "Category": "Starship Combat",
-        "Intent": "A hostile starship is roaming this solar system, local authorities have offered a reward for it's capture or destruction.",
-        "Used": "No"
-    },
-    "510448383": {
-        "Filename": "510448383.WEM",
-        "Transcription": "Target Locked",
-        "Category": "Starship Combat",
-        "Intent": "Target lock established; {name}'s starship weapons accuracy will be noticeably improved for the active target.",
-        "Used": "Yes"
-    },
-    "514543818": {
-        "Filename": "514543818.WEM",
-        "Transcription": "Pirate Spotted: Bounty Available",
-        "Category": "Starship Combat",
-        "Intent": "Pirate activity has been detected.   there is a reward for capturing or destroying the rogue space pirate.",
-        "Used": "No"
-    },
-    "594696652": {
-        "Filename": "594696652.wem",
-        "Transcription": "Sentinel ships in combat range",
-        "Category": "Starship Combat",
-        "Intent": "Hostile Sentinel starships are close enough to engage {name} with weapons.",
-        "Used": "Yes"
-    },
-    "797446331": {
-        "Filename": "797446331.WEM",
-        "Transcription": "Hostile System: Engage Weapons",
-        "Category": "Starship Combat",
-        "Intent": "The star system is under hostile control, and weapons systems must be engaged immediately as the occupiers have detected {name} and are engaging in combat.",
-        "Used": "Yes"
-    },
-    "984473045": {
-        "Filename": "984473045.WEM",
-        "Transcription": "Warning: Hostile System",
-        "Category": "Starship Combat",
-        "Intent": "{name} entered a hostile-controlled star system where enemies will likely attack.",
-        "Used": "Yes"
-    },
-    "13628945": {
-        "Filename": "13628945.wem",
-        "Transcription": "Atmospheric interference",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while inside a planetary atmosphere.",
-        "Used": "No"
-    },
-    "137307545": {
-        "Filename": "137307545.wem",
-        "Transcription": "Station Proximity",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while too close to a space station.",
-        "Used": "No"
-    },
-    "197643865": {
-        "Filename": "197643865.WEM",
-        "Transcription": "Pulse Drive Engaged",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s ship has activated its pulse drive for rapid travel within the solar system.",
-        "Used": "No"
-    },
-    "294741566": {
-        "Filename": "294741566.wem",
-        "Transcription": "Local enemy disruption",
-        "Category": "Starship Movement",
-        "Intent": "Hostile forces are using a device that is restricting {name}'s speed.",
-        "Used": "No"
-    },
-    "375834098": {
-        "Filename": "375834098.wem",
-        "Transcription": "Landing sequence initiated",
-        "Category": "Starship Movement",
-        "Intent": "The autopilot landing procedure has started and {name}'s ship is descending for touchdown.",
-        "Used": "No"
-    },
-    "393574373": {
-        "Filename": "393574373.wem",
-        "Transcription": "Planetary interference",
-        "Category": "Starship Movement",
-        "Intent": "{name} is attempting a starship maneuver that is intended for deep space, but the starship is currently inside a planetary atmosphere.",
-        "Used": "No"
-    },
-    "422143449": {
-        "Filename": "422143449.WEM",
-        "Transcription": "Landing Area Not Clear",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship autopilot has determined the chosen landing site to be unsafe or inaccessible, find a new landing location.",
-        "Used": "No"
-    },
-    "469963216": {
-        "Filename": "469963216.WEM",
-        "Transcription": "Initiating Landing Sequence",
-        "Category": "Starship Movement",
-        "Intent": "The guidance computer has assumed control to perform an automated landing sequence.",
-        "Used": "No"
-    },
-    "556538925": {
-        "Filename": "556538925.wem",
-        "Transcription": "Large ship proximity",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while in proximity to a large ship.",
-        "Used": "No"
-    },
-    "629992665": {
-        "Filename": "629992665.wem",
-        "Transcription": "Atmospheric interference",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while inside a planetary atmosphere.",
-        "Used": "No"
-    },
-    "769872372": {
-        "Filename": "769872372.wem",
-        "Transcription": "Large ship proximity",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while in proximity to a large ship.",
-        "Used": "No"
-    },
-    "824079454": {
-        "Filename": "824079454.wem",
-        "Transcription": "Space station proximity",
-        "Category": "Starship Movement",
-        "Intent": "{name}'s starship is unable to perform the attempted action while too close to a space station.",
-        "Used": "No"
-    },
-    "396681446": {
-        "Filename": "396681446.wem",
-        "Transcription": "Nearby toxins detected",
-        "Category": "Toxic Hazard",
-        "Intent": "Hazardous toxins are damaging {name}'s  suit filters.",
-        "Used": "Yes"
-    },
-    "50465612": {
-        "Filename": "50465612.WEM",
-        "Transcription": "Extreme Subterranean Toxicity Detected",
-        "Category": "Toxic Hazard",
-        "Intent": "Concentrated Toxic substances are detected underground, capable of breaching {name}'s toxic protections.",
-        "Used": "Yes"
-    },
-    "208814791": {
-        "Filename": "208814791.WEM",
-        "Transcription": "Extreme Water Toxicity Detected",
-        "Category": "Toxic Hazard",
-        "Intent": "Water toxicity levels have reached extreme danger thresholds while {name} is immersed.",
-        "Used": "Yes"
-    },
-    "490165063": {
-        "Filename": "490165063.WEM",
-        "Transcription": "Extreme Night Toxicity Detected",
-        "Category": "Toxic Hazard",
-        "Intent": "Extremely toxic conditions have been detected during the night cycle, posing significant danger if {name} is exposed.",
-        "Used": "Yes"
-    },
-    "675954230": {
-        "Filename": "675954230.WEM",
-        "Transcription": "Extreme Toxicity Detected",
-        "Category": "Toxic Hazard",
-        "Intent": "a region of extreme hazardous toxicity, requiring immediate action to avoid {name}'s damage or poisoning.",
-        "Used": "Yes"
-    },
-    "151182894": {
-        "Filename": "151182894.WEM",
-        "Transcription": "Toxic Protection Offline",
-        "Category": "Toxic Hazard",
-        "Intent": "The suit can no longer protect {name}'s from toxins and severe prolonged damage is expected.",
-        "Used": "Yes"
-    },
-    "335483997": {
-        "Filename": "335483997.WEM",
-        "Transcription": "Toxic Protection Stabilizing",
-        "Category": "Toxic Hazard",
-        "Intent": "Decontamination protocols activating; {name}'s toxic shielding is regaining function.",
-        "Used": "Yes"
-    },
-    "498474774": {
-        "Filename": "498474774.WEM",
-        "Transcription": "Toxicity Levels Critical",
-        "Category": "Toxic Hazard",
-        "Intent": "Toxic contamination has reached levels that will quickly be fatal; immediate safety action required.",
-        "Used": "Yes"
-    },
-    "973658086": {
-        "Filename": "973658086.WEM",
-        "Transcription": "Danger: Toxic Rain Breach",
-        "Category": "Toxic Hazard",
-        "Intent": "Life-threatening toxic substances have breached the suit’s protective barriers, posing immediate danger to {name}'s health.",
-        "Used": "Yes"
-    },
-    "1063828486": {
-        "Filename": "1063828486.WEM",
-        "Transcription": "Toxic Damage Detected",
-        "Category": "Toxic Hazard",
-        "Intent": "Toxins detected, direct exposure may cause {name} to experience severe physical side effects.",
-        "Used": "Yes"
-    },
-    "548071497": {
-        "Filename": "548071497.WEM",
-        "Transcription": "Vehicle Deployed",
-        "Category": "Vehicle Readiness",
-        "Intent": "{name}'s selected vehicle has been successfully deployed to the current location.",
-        "Used": "Yes"
-    },
-    "670654758": {
-        "Filename": "670654758.WEM",
-        "Transcription": "Vehicle Acquired",
-        "Category": "Vehicle Readiness",
-        "Intent": "A new vehicle or starship has been added to {name}'s collection.",
-        "Used": "No"
-    },
-    "682649339": {
-        "Filename": "682649339.WEM",
-        "Transcription": "New Vehicle Acquired",
-        "Category": "Vehicle Readiness",
-        "Intent": "A new vehicle has been added to {name}'s accessible assets.",
-        "Used": "Yes"
-    },
-    "729203380": {
-        "Filename": "729203380.WEM",
-        "Transcription": "Vehicle Mobilized",
-        "Category": "Vehicle Readiness",
-        "Intent": "A vehicle is ready for use at {name}'s location.",
-        "Used": "Yes"
-    },
-    "1045889204": {
-        "Filename": "1045889204.WEM",
-        "Transcription": "Vehicle Summoned",
-        "Category": "Vehicle Readiness",
-        "Intent": "A vehicle has been summoned and delivered via orbital drop.",
-        "Used": "Yes"
-    },
-    "531979220": {
-        "Filename": "531979220.WEM",
-        "Transcription": "Fuel Required",
-        "Category": "Vehicle Status",
-        "Intent": "Vehicle fuel levels are below operational thresholds and {name} must replenish reserves to continue normal function.",
-        "Used": "Yes"
-    },
-    "579975330": {
-        "Filename": "579975330.WEM",
-        "Transcription": "Vehicle Damage Sustained",
-        "Category": "Vehicle Status",
-        "Intent": "{name}'s vehicle has taken medium damage.  Do not speculate on the source of damage.",
-        "Used": "Yes"
-    },
-    "740830728": {
-        "Filename": "740830728.WEM",
-        "Transcription": "Refuel Vehicle",
-        "Category": "Vehicle Status",
-        "Intent": "{name}'s vehicle is critically low on fuel and requires immediate refueling or recharging.",
-        "Used": "Yes"
-    },
-    "891464212": {
-        "Filename": "891464212.WEM",
-        "Transcription": "Fuel Depleted",
-        "Category": "Vehicle Status",
-        "Intent": "vehicle fuel reserves are fully depleted, disabling {name}'s vehicle operation.",
-        "Used": "No"
-    },
-    "974964870": {
-        "Filename": "974964870.WEM",
-        "Transcription": "Damage Sustained To Vehicle",
-        "Category": "Vehicle Status",
-        "Intent": "{name}'s vehicle has sustained light to moderate damage and the safety harness has engaged as a protective response.",
-        "Used": "No"
+    "metadata": {
+        "Aliases": {
+            "info1": "the section marked aliases is to designate files that use the same voice line but with minor variations in pitch, cadence, tone, or speed.",
+            "info2": "the original transcriptions and event triggers are retained for comparison, historical purposes, and verification purposes.",
+            "info3": "These transcriptions and VO designations are true to the best of my knowledge from extracted files of my last Steam update - Nov 25 2025"
+        },
+        "TODO": {
+            "transcription issue": "462791110 first word of transcript is unconfirmed, difficult to transliterate",
+            "missing voiceovers": "check freighter VO's there may be 3 missing from polestar startup",
+            "excluded_wems": {
+                "3289441": "death shout, listed as VO but is a digital distortion sound effect.  we COULD add that in with special processing.",
+                "961665453": "waking titan voice file: special-purpose voice, never replaced"
+            }
+        }
+    },
+    "message_intent": {
+        "1032826641": {
+            "filename": "1032826641.wem",
+            "localization": "VO_Storm_Warning",
+            "event": "WEATHER_WARN",
+            "original_transcription": "weather update - incoming storm"
+        },
+        "774834164": {
+            "filename": "774834164.wem",
+            "localization": "VO_Storm_Update_Clearing",
+            "event": "WEATHER_OVER",
+            "original_transcription": "weather update - storm clearing"
+        },
+        "863051935": {
+            "filename": "863051935.wem",
+            "localization": "VO_ExtremeHazardPlanet",
+            "event": "NOTIFY_ExtremeHazardPlanet",
+            "original_transcription": "extreme hazard planet"
+        },
+        "247183138": {
+            "filename": "247183138.wem",
+            "localization": "VO_Danger_ThermalProtection_Falling",
+            "event": [
+                "HAZ_CRIT_THERM_FALLING",
+                "NOTIFY_PRO_PERCENT"
+            ],
+            "original_transcription": "thermal protection falling"
+        },
+        "899320928": {
+            "filename": "899320928.wem",
+            "localization": "VO_Danger_ThermalProtection_OffLine",
+            "event": "NOTIFY_PRO_OFFLINE",
+            "original_transcription": "unspecified thermal protection offline"
+        },
+        "951631813": {
+            "filename": "951631813.wem",
+            "localization": "VO_Temp_Stable",
+            "event": "NOTIFY_HAZ_TEMP_STABLE",
+            "original_transcription": "temperature levels stabilizing"
+        },
+        "696022064": {
+            "filename": "696022064.wem",
+            "localization": "VO_Warning_ExtremeRadiation",
+            "event": "NOTIFY_HAZ_CRIT_RADIATION",
+            "original_transcription": "extreme radiation detected"
+        },
+        "124237937": {
+            "filename": "124237937.wem",
+            "localization": "VO_Warning_ExtremeNightRadiation",
+            "event": "NOTIFY_HAZ_NIGHT_RADIATION",
+            "original_transcription": "extreme night radiation detected"
+        },
+        "824368356": {
+            "filename": "824368356.wem",
+            "localization": "VO_Warning_ExtremeCaveRadiation",
+            "event": "NOTIFY_HAZ_CAVE_RADIATION",
+            "original_transcription": "extreme subterranean radiation detected"
+        },
+        "899453751": {
+            "filename": "899453751.wem",
+            "localization": "VO_NOTIFY_RADLEAK_DAMAGE",
+            "event": "NOTIFY_RADLEAK_DAMAGE",
+            "original_transcription": "radiation leak detected"
+        },
+        "54980060": {
+            "filename": "54980060.wem",
+            "localization": "VO_Danger_RadiationProtection_Falling",
+            "event": "HAZ_CRIT_RAD_FALLING",
+            "original_transcription": "radiation protection falling"
+        },
+        "258814940": {
+            "filename": "258814940.wem",
+            "localization": "VO_Danger_RadiationCritical",
+            "event": "NOTIFY_CRITICAL_RAD",
+            "original_transcription": "radiation levels critical"
+        },
+        "53870591": {
+            "filename": "53870591.wem",
+            "localization": "VO_Danger_RadiationProtection_OffLine",
+            "event": "NOTIFY_RADPRO_OFFLINE",
+            "original_transcription": "radiation protection offline"
+        },
+        "957514183": {
+            "filename": "957514183.wem",
+            "localization": "VO_Danger_Radiation_Breach",
+            "event": "HAZ_CRIT_RAD",
+            "original_transcription": "danger: radiation breach"
+        },
+        "28697689": {
+            "filename": "28697689.wem",
+            "localization": "VO_Danger_RadiationDamage01",
+            "event": "NOTIFY_HIT_RAD",
+            "original_transcription": "radiation damage detected"
+        },
+        "472945351": {
+            "filename": "472945351.wem",
+            "localization": "VO_Danger_RadiationProtection_Stable",
+            "event": "HAZ_CRIT_RAD_STABLE",
+            "original_transcription": "radiation protection stabilizing"
+        },
+        "396681446": {
+            "filename": "396681446.wem",
+            "localization": "VO_NEARBY_TOXINS",
+            "event": "NOTIFY_GAS_PLANT",
+            "original_transcription": "nearby toxins detected"
+        },
+        "675954230": {
+            "filename": "675954230.wem",
+            "localization": "VO_Warning_ExtremeToxicity",
+            "event": "NOTIFY_HAZ_CRIT_TOXIC",
+            "original_transcription": "extreme toxicity detected"
+        },
+        "50465612": {
+            "filename": "50465612.wem",
+            "localization": "VO_Warning_ExtremeCaveToxicity",
+            "event": "NOTIFY_HAZ_CAVE_TOXIC",
+            "original_transcription": "extreme subterranean toxicity detected"
+        },
+        "208814791": {
+            "filename": "208814791.wem",
+            "localization": "VO_Warning_ExtremeWaterToxicity",
+            "event": "NOTIFY_HAZ_WATER_TOXIC",
+            "original_transcription": "extreme water toxicity detected"
+        },
+        "490165063": {
+            "filename": "490165063.wem",
+            "localization": "VO_Warning_ExtremeNightToxicity",
+            "event": "NOTIFY_HAZ_NIGHT_TOXIC",
+            "original_transcription": "extreme night toxicity detected"
+        },
+        "797567920": {
+            "filename": "797567920.wem",
+            "localization": "VO_Danger_ToxicProtection_Falling",
+            "event": "HAZ_CRIT_TOXIC_FALLING",
+            "original_transcription": "toxic protection falling"
+        },
+        "498474774": {
+            "filename": "498474774.wem",
+            "localization": "VO_Danger_ToxicityCritical",
+            "event": "NOTIFY_CRITICAL_TOXIC",
+            "original_transcription": "toxicity levels critical"
+        },
+        "151182894": {
+            "filename": "151182894.wem",
+            "localization": "VO_Danger_ToxicProtection_OffLine",
+            "event": "NOTIFY_TOXICPRO_OFFLINE",
+            "original_transcription": "toxic protection offline"
+        },
+        "973658086": {
+            "filename": "973658086.wem",
+            "localization": "VO_Danger_ToxicRain_Breach",
+            "event": "HAZ_CRIT_TOXIC",
+            "original_transcription": "danger: toxic rain breach"
+        },
+        "1063828486": {
+            "filename": "1063828486.wem",
+            "localization": "VO_Danger_ToxicDamage01",
+            "event": "NOTIFY_HIT_TOXIC",
+            "original_transcription": "toxic damage detected"
+        },
+        "335483997": {
+            "filename": "335483997.wem",
+            "localization": "VO_Danger_ToxicProtection_Stable",
+            "event": "HAZ_CRIT_TOXIC_STABLE",
+            "original_transcription": "toxic protection stabilizing"
+        },
+        "213575654": {
+            "filename": "213575654.wem",
+            "localization": "VO_Warning_ExtremeCaveCold",
+            "event": "NOTIFY_HAZ_CAVE_COLD",
+            "original_transcription": "extreme subterranean temperature detected"
+        },
+        "76438123": {
+            "filename": "76438123.wem",
+            "localization": "VO_Danger_ColdCritical",
+            "event": "NOTIFY_CRITICAL_COLD",
+            "original_transcription": "extreme cold: critical"
+        },
+        "56102735": {
+            "filename": "56102735.wem",
+            "localization": "VO_Danger_Hypothermia",
+            "event": "HAZ_CRIT_COLD",
+            "original_transcription": "danger: critical hypothermia"
+        },
+        "968836370": {
+            "filename": "968836370.wem",
+            "localization": "VO_Danger_ColdDamage01",
+            "event": "NOTIFY_HIT_COLD",
+            "original_transcription": "extreme cold damage detected"
+        },
+        "647699088": {
+            "filename": "647699088.wem",
+            "localization": "VO_Danger_HeatCritical",
+            "event": "NOTIFY_CRITICAL_HEAT",
+            "original_transcription": "extreme heat: critical"
+        },
+        "543874217": {
+            "filename": "543874217.wem",
+            "localization": "VO_Danger_Heat_Critical",
+            "event": "HAZ_CRIT_HEAT",
+            "original_transcription": "danger: heat levels critical"
+        },
+        "580370729": {
+            "filename": "580370729.wem",
+            "localization": "VO_Danger_HeatDamage01",
+            "event": "NOTIFY_HIT_HEAT",
+            "original_transcription": "extreme heat damage detected"
+        },
+        "570428671": {
+            "filename": "570428671.wem",
+            "localization": "VO_Warning_ExtremeHeat",
+            "event": "NOTIFY_HAZ_CRIT_HEAT",
+            "original_transcription": "extreme temperature detected"
+        },
+        "610820110": {
+            "filename": "610820110.wem",
+            "localization": "VO_HEAT_ANOMALY",
+            "event": "NOTIFY_HOT_ROCK",
+            "original_transcription": "heat anomaly detected"
+        },
+        "976899439": {
+            "filename": "976899439.wem",
+            "localization": "VO_Warning_ExtremeNightHeat",
+            "event": "NOTIFY_HAZ_NIGHT_HEAT",
+            "original_transcription": "extreme night temperature detected"
+        },
+        "29330265": {
+            "filename": "29330265.wem",
+            "localization": "VO_Warning_ExtremeWaterHeat",
+            "event": "NOTIFY_HAZ_WATER_HEAT",
+            "original_transcription": "extreme water temperature detected"
+        },
+        "768295468": {
+            "filename": "768295468.wem",
+            "localization": "VO_Danger_Oxygen_Critical",
+            "event": "HAZ_CRIT_O2",
+            "original_transcription": "danger: low oxygen levels"
+        },
+        "512212065": {
+            "filename": "512212065.wem",
+            "localization": "VO_Danger_OxygenCritical",
+            "event": "NOTIFY_CRITICAL_NOOXYGEN",
+            "original_transcription": "oxygen levels critical"
+        },
+        "929033162": {
+            "filename": "929033162.wem",
+            "localization": "VO_DeviceDamageCritical",
+            "event": "WPN_BROKEN",
+            "original_transcription": "device critically damaged"
+        },
+        "978593263": {
+            "filename": "978593263.wem",
+            "localization": "VO_TechnologyCriticallyDamaged",
+            "event": "Notify_TechnologyCriticallyDamaged",
+            "original_transcription": "Technology Critically Damaged"
+        },
+        "105331281": {
+            "filename": "105331281.wem",
+            "localization": "VO_TECH_COMP_REPAIRED",
+            "event": "VO_TECH_COMP_REPAIRED",
+            "original_transcription": "component repaired"
+        },
+        "757274367": {
+            "filename": "757274367.wem",
+            "localization": "VO_Tech_Installed",
+            "event": "VO_Tech_Installed",
+            "original_transcription": "technology installed"
+        },
+        "934987809": {
+            "filename": "934987809.wem",
+            "localization": "VO_Wpn_MultitoolNoTech",
+            "event": "WPN_NOTECHTOOL",
+            "original_transcription": "no active technology in multi tool"
+        },
+        "1038991804": {
+            "filename": "1038991804.wem",
+            "localization": "VO_NewTech",
+            "event": "NEW_TECH",
+            "original_transcription": "new technology discovered"
+        },
+        "884631197": {
+            "filename": "884631197.wem",
+            "localization": "VO_Wpn_WeaponDepleted",
+            "event": "WPN_NOAMMO",
+            "original_transcription": "weapon charge depleted"
+        },
+        "315361790": {
+            "filename": "315361790.wem",
+            "localization": "VO_Wpn_MultiToolDepleted",
+            "event": "WPN_NOTOOL",
+            "original_transcription": "multi-tool charge depleted"
+        },
+        "639001585": {
+            "filename": "639001585.wem",
+            "localization": "VO_PowerCellsDepleted",
+            "event": "NOTIFY_LOW_ENERGY",
+            "original_transcription": "suit power cells depleted"
+        },
+        "792296351": {
+            "filename": "792296351.wem",
+            "localization": "VO_Tech_Recharged",
+            "event": "VO_Tech_Recharged",
+            "original_transcription": "technology recharged"
+        },
+        "27999850": {
+            "filename": "27999850.wem",
+            "localization": "VO_Danger_ShieldProtection_Falling",
+            "event": "HAZ_CRIT_SHIELD_FALLING",
+            "original_transcription": "shield protection falling"
+        },
+        "67834502": {
+            "filename": "67834502.wem",
+            "localization": "VO_Shield_Down04",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shields down"
+        },
+        "691940593": {
+            "filename": "691940593.wem",
+            "localization": "VO_Danger_ShieldProtection_Stable",
+            "event": "HAZ_CRIT_SHIELD_STABLE",
+            "original_transcription": "shield protection stabilizing"
+        },
+        "28276028": {
+            "filename": "28276028.wem",
+            "localization": "VO_Warning_Support_Critical01",
+            "event": "NOTIFY_CRITIAL_ENERGY",
+            "original_transcription": "life support critical"
+        },
+        "825969836": {
+            "filename": "825969836.wem",
+            "localization": "VO_Warning_LifeSupport01",
+            "event": "NOTIFY_ENERGY_PERCENT",
+            "original_transcription": "life support power low"
+        },
+        "865668553": {
+            "filename": "865668553.wem",
+            "localization": "VO_LifeSupportFalling",
+            "event": "Notify_LifeSupportFalling",
+            "original_transcription": "life support level falling"
+        },
+        "1061736374": {
+            "filename": "1061736374.wem",
+            "localization": "VO_Warning_LifeSupport_Off",
+            "event": "NOTIFY_HIT_ENERGY",
+            "original_transcription": "life support offline"
+        },
+        "943635243": {
+            "filename": "943635243.wem",
+            "localization": "VO_Damage_Taken01",
+            "event": "NOTIFY_CRITIAL_HIT",
+            "original_transcription": "critical damage taken"
+        },
+        "306112359": {
+            "filename": "306112359.wem",
+            "localization": "VO_DamageSustained",
+            "event": "NOTIFY_DamageSustained",
+            "original_transcription": "damage sustained"
+        },
+        "375834098": {
+            "filename": "375834098.wem",
+            "localization": "VO_LandingSequence",
+            "event": "Notify_LandingSequence",
+            "original_transcription": "initiating landing sequence"
+        },
+        "422143449": {
+            "filename": "422143449.wem",
+            "localization": "VO_AreaNotClear",
+            "event": "Notify_AreaNotClear",
+            "original_transcription": "landing area not clear"
+        },
+        "13628945": {
+            "filename": "13628945.wem",
+            "localization": "VO_ThrustersOffAtmos",
+            "event": "Notify_ThrustersOffAtmos",
+            "original_transcription": "thrusters offline"
+        },
+        "393574373": {
+            "filename": "393574373.wem",
+            "localization": "VO_PulseOffPlanet",
+            "event": "Notify_PulseOffPlanet",
+            "original_transcription": "pulse engine offline"
+        },
+        "137307545": {
+            "filename": "137307545.wem",
+            "localization": "VO_ThrustersOffStation",
+            "event": "Notify_ThrustersOffStation",
+            "original_transcription": "thrusters offline"
+        },
+        "769872372": {
+            "filename": "769872372.wem",
+            "localization": "VO_ThrustersOffLargeShip",
+            "event": "Notify_ThrustersOffLargeShip",
+            "original_transcription": "thrusters offline"
+        },
+        "294741566": {
+            "filename": "294741566.wem",
+            "localization": "VO_ThrustersOffLocal",
+            "event": "Notify_ThrustersOffLocal",
+            "original_transcription": "thrusters offline"
+        },
+        "687557": {
+            "filename": "687557.wem",
+            "localization": "VO_PulseOffFuel",
+            "event": "Notify_PulseOffFuel",
+            "original_transcription": "pulse engine offline"
+        },
+        "197643865": {
+            "filename": "197643865.wem",
+            "localization": "VO_Pulse_Engaged",
+            "event": "NOTIFY_PULSE",
+            "original_transcription": "pulse drive engaged"
+        },
+        "656990144": {
+            "filename": "656990144.wem",
+            "localization": "VO_ExtremeSentinelPlanet",
+            "event": "NOTIFY_ExtremeSentinelPlanet",
+            "original_transcription": "extreme sentinel planet"
+        },
+        "240393094": {
+            "filename": "240393094.wem",
+            "localization": "VO_WarningDrone_Activated",
+            "event": [
+                "Play_VO_WarningDrone_Activated",
+                "SENTINELS_INCOMING1"
+            ],
+            "original_transcription": "warning: sentinel drones activated"
+        },
+        "236472322": {
+            "filename": "236472322.wem",
+            "localization": "VO_WarningDrone_Combat",
+            "event": [
+                "Play_VO_WarningDrone_Combat",
+                "SENTINELS_INCOMING3"
+            ],
+            "original_transcription": "warning: sentinel combat unit deployed"
+        },
+        "486861530": {
+            "filename": "486861530.wem",
+            "localization": "VO_WarningSentinelElite",
+            "event": [
+                "Play_VO_WarningSentinelElite",
+                "SENTINELS_INCOMING5"
+            ],
+            "original_transcription": "warning: elite sentinel force"
+        },
+        "78601477": {
+            "filename": "78601477.wem",
+            "localization": "VO_WarningWalker",
+            "event": [
+                "Play_VO_WarningWalker",
+                "SENTINELS_INCOMING4"
+            ],
+            "original_transcription": "warning: sentinel walker detected"
+        },
+        "540684729": {
+            "filename": "540684729.wem",
+            "localization": "VO_SentinelsDeactivated",
+            "event": "Notify_SentinelsDeactivated",
+            "original_transcription": "sentinel force deactivated"
+        },
+        "162710077": {
+            "filename": "162710077.wem",
+            "localization": "VO_SentinelStarships",
+            "event": "Notify_SentinelStarships",
+            "original_transcription": "sentinel starships incoming"
+        },
+        "594696652": {
+            "filename": "594696652.wem",
+            "localization": "VO_SentinelStarshipsCombat",
+            "event": "Notify_SentinelStarshipsCombat",
+            "original_transcription": "sentinel ships in combat range"
+        },
+        "90482995": {
+            "filename": "90482995.wem",
+            "localization": "VO_Hostiles",
+            "event": "NOTIFY_Hostiles",
+            "original_transcription": "hostiles approaching"
+        },
+        "984473045": {
+            "filename": "984473045.wem",
+            "localization": "VO_HostileSystem",
+            "event": "Notify_HostileSystem",
+            "original_transcription": "warning: hostile system"
+        },
+        "205039265": {
+            "filename": "205039265.wem",
+            "localization": "VO_NewBounty",
+            "event": "Notify_NewBounty",
+            "original_transcription": "new bounty available"
+        },
+        "28199458": {
+            "filename": "28199458.wem",
+            "localization": "VO_HostileSystemWeapons",
+            "event": "Notify_HostileSystemWeapons",
+            "original_transcription": "hostile system: weapons engaged"
+        },
+        "510448383": {
+            "filename": "510448383.wem",
+            "localization": "VO_TargetLocked",
+            "event": "Notify_TargetLocked",
+            "original_transcription": "target locked"
+        },
+        "330757140": {
+            "filename": "330757140.wem",
+            "localization": "VO_Hostiles_Defeated",
+            "event": "NOTIFY_HOSTILES_DEFEATED",
+            "original_transcription": "hostile ships defeated"
+        },
+        "711767177": {
+            "filename": "711767177.wem",
+            "localization": "VO_CivilianShields",
+            "event": "WARN_CivilianShields",
+            "original_transcription": "warning: civilian shields depleted"
+        },
+        "245522736": {
+            "filename": "245522736.wem",
+            "localization": "VO_MissileEnemyInbound",
+            "event": "Notify_MissileEnemyInbound",
+            "original_transcription": "enemy missile inbound"
+        },
+        "449779025": {
+            "filename": "449779025.wem",
+            "localization": "VO_MissileIncomingDestroyed",
+            "event": "Notify_MissileIncomingDestroyed",
+            "original_transcription": "incoming missile destroyed"
+        },
+        "160765928": {
+            "filename": "160765928.wem",
+            "localization": "VO_CivilianFreighter_Destroyed",
+            "event": "NOTIFY_CivilianFreighter_Destroyed",
+            "original_transcription": "civilian freighter destroyed"
+        },
+        "954591441": {
+            "filename": "954591441.wem",
+            "localization": "VO_PirateEngines",
+            "event": "NOTIFY_PirateEngines",
+            "original_transcription": "pirate engines neutralized"
+        },
+        "634281443": {
+            "filename": "634281443.wem",
+            "localization": "VO_IntroBoot_Init",
+            "event": "SuitBoot_Init",
+            "original_transcription": "commencing atlas system suit initialization"
+        },
+        "808789373": {
+            "filename": "808789373.wem",
+            "localization": "VO_IntroBoot_LifeSupport",
+            "event": "SuitBoot_LifeSupport",
+            "original_transcription": "life support systems activated"
+        },
+        "589305615": {
+            "filename": "589305615.wem",
+            "localization": "VO_IntroBoot_Shield",
+            "event": "SuitBoot_Shield",
+            "original_transcription": "shield kinetic system online"
+        },
+        "1006934470": {
+            "filename": "1006934470.wem",
+            "localization": "VO_IntroBoot_Weapon",
+            "event": "SuitBoot_Weapon",
+            "original_transcription": "multi tool and mining laser attachment operational"
+        },
+        "425064686": {
+            "filename": "425064686.wem",
+            "localization": "VO_IntroBoot_Jetpack",
+            "event": "SuitBoot_Jetpack",
+            "original_transcription": "aerial propulsion jet pack online"
+        },
+        "911633476": {
+            "filename": "911633476.wem",
+            "localization": "VO_IntroBootComplete",
+            "event": "SuitBoot_Finished",
+            "original_transcription": "user initialization sequence complete"
+        },
+        "1023688906": {
+            "filename": "1023688906.wem",
+            "localization": "VO_COLLECTABLE_RECEIVED",
+            "event": "COLLECTABLE_RECEIVED",
+            "original_transcription": "collectible received"
+        },
+        "383184645": {
+            "filename": "383184645.wem",
+            "localization": "VO_Inventory_Full",
+            "event": "VO_Inventory_Full",
+            "original_transcription": "inventory full"
+        },
+        "200893742": {
+            "filename": "200893742.wem",
+            "localization": "VO_SlotsFail_Ship",
+            "event": "NOTIFY_INVENTORY_SHIP_FULL",
+            "original_transcription": "no free slots in ship inventory"
+        },
+        "665195778": {
+            "filename": "665195778.wem",
+            "localization": "VO_New_Slot",
+            "event": "NOTIFY_NEW_SLOT",
+            "original_transcription": "new inventory slot available"
+        },
+        "985789170": {
+            "filename": "985789170.wem",
+            "localization": "VO_Product_Constructed",
+            "event": "VO_Product_Constructed",
+            "original_transcription": "product constructed"
+        },
+        "117536789": {
+            "filename": "117536789.wem",
+            "localization": "VO_AdditionalResources",
+            "event": "Notify_AdditionalResources",
+            "original_transcription": "additional resources required"
+        },
+        "980411923": {
+            "filename": "980411923.wem",
+            "localization": "VO_Product_Received",
+            "event": "NOTIFY_Product_Received",
+            "original_transcription": "product received"
+        },
+        "159011641": {
+            "filename": "159011641.wem",
+            "localization": "VO_Transferred",
+            "event": "NOTIFY_TRANSFERRED",
+            "original_transcription": "transferred"
+        },
+        "583871976": {
+            "filename": "583871976.wem",
+            "localization": "VO_Warning_HostileShips_05",
+            "event": "WARN_HOSTILE_DETECTED",
+            "original_transcription": "warning: threat detected"
+        },
+        "64910055": {
+            "filename": "64910055.wem",
+            "localization": "VO_Warning01",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning"
+        },
+        "906332741": {
+            "filename": "906332741.wem",
+            "localization": "VO_Tut_CoordsReceived",
+            "event": "VO_Tut_CoordsReceived",
+            "original_transcription": "alert: navigational data received"
+        },
+        "126319994": {
+            "filename": "126319994.wem",
+            "localization": "VO_SECURE_TRANSMISSIONMODULE_LOCATED",
+            "event": "VO_SECURE_TRANSMISSIONMODULE_LOCATED",
+            "original_transcription": "secure transmission module located"
+        },
+        "545382948": {
+            "filename": "545382948.wem",
+            "localization": "VO_SECURE_TRADEMODULE_LOCATED",
+            "event": "VO_SECURE_TRADEMODULE_LOCATED",
+            "original_transcription": "secure trade module located"
+        },
+        "288672024": {
+            "filename": "288672024.wem",
+            "localization": "VO_Distress_Detected",
+            "event": "WARN_DISTRESS_DETECTED",
+            "original_transcription": "distress signal detected"
+        },
+        "243520476": {
+            "filename": "243520476.wem",
+            "localization": "VO_Tut_StationCoordsReceived",
+            "event": "VO_Tut_StationCoordsReceived",
+            "original_transcription": "orbital station coordinates received"
+        },
+        "436192208": {
+            "filename": "436192208.wem",
+            "localization": "VO_STARSHIP_SIGNAL",
+            "event": "VO_STARSHIP_SIGNAL",
+            "original_transcription": "starship signal detected"
+        },
+        "705081998": {
+            "filename": "705081998.wem",
+            "localization": "VO_AnomalyDetected",
+            "event": "VO_AnomalyDetected",
+            "original_transcription": "anomaly detected"
+        },
+        "906001973": {
+            "filename": "906001973.wem",
+            "localization": "VO_Jumping",
+            "event": "HUD_JUMPING",
+            "original_transcription": "jumping"
+        },
+        "330331555": {
+            "filename": "330331555.wem",
+            "localization": "VO_Units_Received",
+            "event": "NOTIFY_Units_Received",
+            "original_transcription": "units received"
+        },
+        "911201958": {
+            "filename": "911201958.wem",
+            "localization": "VO_Units_Insufficient",
+            "event": "NOTIFY_Units_Insufficient",
+            "original_transcription": "insufficient units"
+        },
+        "337859118": {
+            "filename": "337859118.wem",
+            "localization": "VO_BASECOMPUTER_ONLINE",
+            "event": "VO_BASECOMPUTER_ONLINE",
+            "original_transcription": "base computer online"
+        },
+        "965460983": {
+            "filename": "965460983.wem",
+            "localization": "VO_BaseOutRange_Return",
+            "event": "Notify_BaseOutRange_Return",
+            "original_transcription": "out of range, return to base"
+        },
+        "351875919": {
+            "filename": "351875919.wem",
+            "localization": "VO_BuildLimit",
+            "event": "Notify_BuildLimit",
+            "original_transcription": "build limit reached"
+        },
+        "531979220": {
+            "filename": "531979220.wem",
+            "localization": "VO_FuelRequired",
+            "event": "Notify_FuelRequired",
+            "original_transcription": "fuel required"
+        },
+        "579975330": {
+            "filename": "579975330.wem",
+            "localization": "VO_DamageVehicleSustained",
+            "event": "NOTIFY_DamageVehicleSustained",
+            "original_transcription": "vehicle damage sustained"
+        },
+        "670654758": {
+            "filename": "670654758.wem",
+            "localization": "VO_Vehicle",
+            "event": "Notify_Vehicle",
+            "original_transcription": "vehicle acquired"
+        },
+        "548071497": {
+            "filename": "548071497.wem",
+            "localization": "VO_VehicleDepolyed",
+            "event": "Notify_VehicleDepolyed",
+            "original_transcription": "vehicle deployed"
+        },
+        "223423849": {
+            "filename": "223423849.wem",
+            "localization": "VO_DiscoveryUploaded04",
+            "event": "DISCOVERY_UPLOADED",
+            "original_transcription": "discovery uploaded"
+        },
+        "682556976": {
+            "filename": "682556976.wem",
+            "localization": "VO_NewPlanetAnalysed",
+            "event": "DISCOVER_PLANET",
+            "original_transcription": "new planet analyzed"
+        },
+        "990719346": {
+            "filename": "990719346.wem",
+            "localization": "VO_New_System",
+            "event": "NOTIFY_NEW_SYSTEM",
+            "original_transcription": "new system discovered"
+        },
+        "278919221": {
+            "filename": "278919221.wem",
+            "localization": "VO_FreighterIntro_04",
+            "event": "SuitBoot_FreighterIntro_04",
+            "original_transcription": "hyperdrive propulsion damaged"
+        },
+        "311554138": {
+            "filename": "311554138.wem",
+            "localization": "VO_Warping",
+            "event": "NOTIFY_WARPING",
+            "original_transcription": "warping"
+        },
+        "260557941": {
+            "filename": "260557941.wem",
+            "localization": "VO_FreighterIntro_02",
+            "event": "SuitBoot_FreighterIntro_02",
+            "original_transcription": "backup generators online"
+        },
+        "462791110": {
+            "filename": "462791110.wem",
+            "localization": "VO_FreighterIntro_06",
+            "event": "SuitBoot_FreighterIntro_06",
+            "original_transcription": "Ready to reintegrate crew, welcome home, commander"
+        },
+        "370738335": {
+            "filename": "370738335.wem",
+            "localization": "VO_FreighterIntro_01",
+            "event": "SuitBoot_FreighterIntro_01",
+            "original_transcription": "emergency damage recovery system engaged"
+        },
+        "299876357": {
+            "filename": "299876357.wem",
+            "localization": "VO_FreighterAcquired",
+            "event": "Notify_FreighterAcquired",
+            "original_transcription": "freighter acquired"
+        },
+        "284071635": {
+            "filename": "284071635.wem",
+            "localization": "VO_NewAssistantAcquired",
+            "event": "Notify_NewAssistantAcquired",
+            "original_transcription": "new assistant acquired"
+        },
+        "935180311": {
+            "filename": "935180311.wem",
+            "localization": "VO_New_Ship",
+            "event": "NOTIFY_NEW_SHIP",
+            "original_transcription": "new ship now available"
+        },
+        "760990899": {
+            "filename": "760990899.wem",
+            "localization": "VO_HomePlanetEstablished",
+            "event": "Notify_HomePlanetEstablished",
+            "original_transcription": "home planet established"
+        },
+        "487034870": {
+            "filename": "487034870.wem",
+            "localization": "VO_InternalView",
+            "event": "Notify_InternalView",
+            "original_transcription": "internal view selected"
+        },
+        "1037434146": {
+            "filename": "1037434146.wem",
+            "localization": "VO_ExternalView",
+            "event": "Notify_ExternalView",
+            "original_transcription": "external view selected"
+        },
+        "353234571": {
+            "filename": "353234571.wem",
+            "localization": "VO_New_Weapon",
+            "event": "NOTIFY_NEW_WEAPON",
+            "original_transcription": "new weapon available"
+        },
+        "225625917": {
+            "filename": "225625917.wem",
+            "localization": "VO_Objective_Complete",
+            "event": "NOTIFY_OBJECTIVE_COMPLETE",
+            "original_transcription": "objective complete"
+        }
+    },
+    "aliases": {
+        "976421375": {
+            "filename": "976421375.wem",
+            "localization": "VO_PulseOffLocal",
+            "event": "Notify_PulseOffLocal",
+            "original_transcription": "pulse engines offline, local enemy interference",
+            "alias_of": "294741566"
+        },
+        "303147008": {
+            "filename": "303147008.wem",
+            "localization": "VO_Units_Depleted",
+            "event": "NOTIFY_Units_Depleted",
+            "original_transcription": "units depleted",
+            "alias_of": "911201958"
+        },
+        "310439562": {
+            "filename": "310439562.wem",
+            "localization": "VO_WarningSentinelIncoming",
+            "event": [
+                "Play_VO_WarningSentinelIncoming",
+                "POLICE_INCOMING"
+            ],
+            "original_transcription": "warning: sentinel interceptors incoming",
+            "alias_of": "162710077"
+        },
+        "386328035": {
+            "filename": "386328035.wem",
+            "localization": "VO_Hostile_Scan",
+            "event": "WARN_HOSTILE_SCAN",
+            "original_transcription": "hostile scan detected",
+            "alias_of": "984473045"
+        },
+        "968718536": {
+            "filename": "968718536.wem",
+            "localization": "VO_Warning_HostileShips_02",
+            "event": "WARN_HOSTILE_APPROACH",
+            "original_transcription": "hostile ships approaching",
+            "alias_of": "984473045"
+        },
+        "797446331": {
+            "filename": "797446331.wem",
+            "localization": "VO_HostileSystemEngage",
+            "event": "Notify_HostileSystemEngage",
+            "original_transcription": "hostile system: engage weapons",
+            "alias_of": "984473045"
+        },
+        "984473045": {
+            "filename": "984473045.wem",
+            "localization": "VO_HostileSystem",
+            "event": "Notify_HostileSystem",
+            "original_transcription": "warning: hostile system",
+            "alias_of": "984473045"
+        },
+        "673620140": {
+            "filename": "673620140.wem",
+            "localization": "VO_WarningDrone_Engaged",
+            "event": [
+                "Play_VO_WarningDrone_Engaged",
+                "SENTINELS_INCOMING2"
+            ],
+            "original_transcription": "warning: sentinels engaged",
+            "alias_of": "240393094"
+        },
+        "72116738": {
+            "filename": "72116738.wem",
+            "localization": "VO_SentinelsArrived",
+            "event": "Notify_SentinelsArrived",
+            "original_transcription": "sentinels arrived",
+            "alias_of": "240393094"
+        },
+        "496984207": {
+            "filename": "496984207.wem",
+            "localization": "VO_Tech_Offline",
+            "event": "VO_Tech_Offline",
+            "original_transcription": "technology offline",
+            "alias_of": "929033162"
+        },
+        "770752691": {
+            "filename": "770752691.wem",
+            "localization": "VO_IntroBoot_Scanner_Alt01",
+            "event": "SuitBoot_Scanner",
+            "original_transcription": "scanner damaged, repair required",
+            "alias_of": "929033162"
+        },
+        "781458145": {
+            "filename": "781458145.wem",
+            "localization": "VO_EquipmentDamageCritical",
+            "event": "EQUIP_DAMAGED",
+            "original_transcription": "equipment damaged",
+            "alias_of": "929033162"
+        },
+        "459254064": {
+            "filename": "459254064.wem",
+            "localization": "VO_MissileInbound",
+            "event": "Notify_MissileInbound",
+            "original_transcription": "missile inbound, impact imminent",
+            "alias_of": "245522736"
+        },
+        "80959229": {
+            "filename": "80959229.wem",
+            "localization": "VO_MissileLocked",
+            "event": "Notify_MissileLocked",
+            "original_transcription": "missile locked",
+            "alias_of": "245522736"
+        },
+        "776652442": {
+            "filename": "776652442.wem",
+            "localization": "VO_MissileEnemy",
+            "event": "Notify_MissileEnemy",
+            "original_transcription": "enemy missile incoming",
+            "alias_of": "245522736"
+        },
+        "972765308": {
+            "filename": "972765308.wem",
+            "localization": "VO_MissileReady",
+            "event": "Notify_MissileReady",
+            "original_transcription": "missile locked and ready",
+            "alias_of": "245522736"
+        },
+        "756031301": {
+            "filename": "756031301.wem",
+            "localization": "VO_MissileIncoming",
+            "event": "Notify_MissileIncoming",
+            "original_transcription": "incoming missile",
+            "alias_of": "245522736"
+        },
+        "48466939": {
+            "filename": "48466939.wem",
+            "localization": "VO_FreighterWarp",
+            "event": "Notify_FreighterWarp",
+            "original_transcription": "freighter warp initiated",
+            "alias_of": "311554138"
+        },
+        "565386800": {
+            "filename": "565386800.wem",
+            "localization": "VO_JumpEngaged",
+            "event": "HUD_JUMP_ENGAGE",
+            "original_transcription": "jump engaged",
+            "alias_of": "311554138"
+        },
+        "597203928": {
+            "filename": "597203928.wem",
+            "localization": "VO_Warp_Engaged",
+            "event": "NOTIFY_WARP",
+            "original_transcription": "warp engaged",
+            "alias_of": "311554138"
+        },
+        "389592073": {
+            "filename": "389592073.wem",
+            "localization": "VO_MissilesIncomingNeutralised",
+            "event": "Notify_MissilesIncomingNeutralised",
+            "original_transcription": "incoming missiles neutralized",
+            "alias_of": "449779025"
+        },
+        "241169623": {
+            "filename": "241169623.wem",
+            "localization": "VO_MissilesDestroyed",
+            "event": "Notify_MissilesDestroyed",
+            "original_transcription": "missiles destroyed",
+            "alias_of": "449779025"
+        },
+        "672799524": {
+            "filename": "672799524.wem",
+            "localization": "VO_MissilesNeutralised",
+            "event": "Notify_MissilesNeutralised",
+            "original_transcription": "missiles neutralized",
+            "alias_of": "449779025"
+        },
+        "167092968": {
+            "filename": "167092968.wem",
+            "localization": "VO_MissilesIncomingDestroyed",
+            "event": "Notify_MissilesIncomingDestroyed",
+            "original_transcription": "incoming missiles destroyed",
+            "alias_of": "449779025"
+        },
+        "4494640": {
+            "filename": "4494640.wem",
+            "localization": "VO_MissileNeutralised",
+            "event": "Notify_MissileNeutralised",
+            "original_transcription": "missile neutralized",
+            "alias_of": "449779025"
+        },
+        "45779246": {
+            "filename": "45779246.wem",
+            "localization": "VO_MissileIncomingNeutralised",
+            "event": "Notify_MissileIncomingNeutralised",
+            "original_transcription": "incoming missile neutralized",
+            "alias_of": "449779025"
+        },
+        "695050944": {
+            "filename": "695050944.wem",
+            "localization": "VO_MissileDestroyed",
+            "event": "Notify_MissileDestroyed",
+            "original_transcription": "missile destroyed",
+            "alias_of": "449779025"
+        },
+        "178898599": {
+            "filename": "178898599.wem",
+            "localization": "VO_Warning02",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "599588736": {
+            "filename": "599588736.wem",
+            "localization": "VO_Warning03",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "228408571": {
+            "filename": "228408571.wem",
+            "localization": "VO_Warning04",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "205192151": {
+            "filename": "205192151.wem",
+            "localization": "VO_Warning05",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "1003218333": {
+            "filename": "1003218333.wem",
+            "localization": "VO_Warning06",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "1015651622": {
+            "filename": "1015651622.wem",
+            "localization": "VO_Warning07",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "328948003": {
+            "filename": "328948003.wem",
+            "localization": "VO_Warning08",
+            "event": "NOTIFY_WARNING",
+            "original_transcription": "warning",
+            "alias_of": "64910055"
+        },
+        "582370014": {
+            "filename": "582370014.wem",
+            "localization": "VO_Assistant",
+            "event": "Notify_Assistant",
+            "original_transcription": "new assistant acquired",
+            "alias_of": "284071635"
+        },
+        "629992665": {
+            "filename": "629992665.wem",
+            "localization": "VO_PulseOffAtmos",
+            "event": "Notify_PulseOffAtmos",
+            "original_transcription": "pulse engine offline, atmospheric interference",
+            "alias_of": "13628945"
+        },
+        "824079454": {
+            "filename": "824079454.wem",
+            "localization": "VO_PulseOffStation",
+            "event": "Notify_PulseOffStation",
+            "original_transcription": "pulse engine offline, station proximity",
+            "alias_of": "137307545"
+        },
+        "556538925": {
+            "filename": "556538925.wem",
+            "localization": "VO_PulseOffLargeShip",
+            "event": "Notify_PulseOffLargeShip",
+            "original_transcription": "pulse engine offline, large ship proximity",
+            "alias_of": "769872372"
+        },
+        "469963216": {
+            "filename": "469963216.wem",
+            "localization": "VO_Ship_LandingInitiated",
+            "event": "NOTIFY_LANDING",
+            "original_transcription": "initiating landing sequence",
+            "alias_of": "375834098"
+        },
+        "682649339": {
+            "filename": "682649339.wem",
+            "localization": "VO_VehicleAcquired",
+            "event": "Notify_VehicleAcquired",
+            "original_transcription": "vehicle acquired",
+            "alias_of": "670654758"
+        },
+        "729203380": {
+            "filename": "729203380.wem",
+            "localization": "VO_VehicleMobilised",
+            "event": "Notify_VehicleMobilised",
+            "original_transcription": "vehicle mobilized",
+            "alias_of": "548071497"
+        },
+        "1045889204": {
+            "filename": "1045889204.wem",
+            "localization": "VO_VehicleSummoned",
+            "event": "Notify_VehicleSummoned",
+            "original_transcription": "vehicle summoned",
+            "alias_of": "548071497"
+        },
+        "740830728": {
+            "filename": "740830728.wem",
+            "localization": "VO_RefuelVehicle",
+            "event": "Notify_RefuelVehicle",
+            "original_transcription": "refuel vehicle",
+            "alias_of": "531979220"
+        },
+        "891464212": {
+            "filename": "891464212.wem",
+            "localization": "VO_FuelDepleted",
+            "event": "Notify_FuelDepleted",
+            "original_transcription": "fuel depleted",
+            "alias_of": "531979220"
+        },
+        "811360087": {
+            "filename": "811360087.wem",
+            "localization": "VO_NewAssistant",
+            "event": "Notify_NewAssistant",
+            "original_transcription": "new assistant recruited",
+            "alias_of": "284071635"
+        },
+        "489352730": {
+            "filename": "489352730.wem",
+            "localization": "VO_Warning_ExtremeWaterCold",
+            "event": "NOTIFY_HAZ_WATER_COLD",
+            "original_transcription": "extreme water temperature detected",
+            "alias_of": "29330265"
+        },
+        "653680659": {
+            "filename": "653680659.wem",
+            "localization": "VO_Warning_ExtremeCaveHeat",
+            "event": "NOTIFY_HAZ_CAVE_HEAT",
+            "original_transcription": "extreme subterranean temperature detected",
+            "alias_of": "213575654"
+        },
+        "152151960": {
+            "filename": "152151960.wem",
+            "localization": "VO_Warning_ExtremeCold",
+            "event": "NOTIFY_HAZ_CRIT_COLD",
+            "original_transcription": "extreme temperature detected",
+            "alias_of": "570428671"
+        },
+        "733521599": {
+            "filename": "733521599.wem",
+            "localization": "VO_Warning_ExtremeNightCold",
+            "event": "NOTIFY_HAZ_NIGHT_COLD",
+            "original_transcription": "extreme night temperature detected",
+            "alias_of": "976899439"
+        },
+        "781094525": {
+            "filename": "781094525.wem",
+            "localization": "VO_Danger_Shield_Critical",
+            "event": "HAZ_CRIT_SHIELD",
+            "original_transcription": "danger: shield compromised",
+            "alias_of": "27999850"
+        },
+        "871932351": {
+            "filename": "871932351.wem",
+            "localization": "VO_Shield_Down03",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shield down",
+            "alias_of": "67834502"
+        },
+        "623058381": {
+            "filename": "623058381.wem",
+            "localization": "VO_Shield_Down02",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shield down",
+            "alias_of": "67834502"
+        },
+        "272020218": {
+            "filename": "272020218.wem",
+            "localization": "VO_Shield_Down06",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shield down",
+            "alias_of": "67834502"
+        },
+        "394683190": {
+            "filename": "394683190.wem",
+            "localization": "VO_Shield_Down01",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shield down",
+            "alias_of": "67834502"
+        },
+        "468585602": {
+            "filename": "468585602.wem",
+            "localization": "VO_Shield_Down05",
+            "event": "NOTIFY_SHIELD_DOWN",
+            "original_transcription": "shield down",
+            "alias_of": "67834502"
+        },
+        "685057897": {
+            "filename": "685057897.wem",
+            "localization": "VO_DiscoveryUploaded02",
+            "event": "DISCOVERY_UPLOADED",
+            "original_transcription": "discovery uploaded",
+            "alias_of": "223423849"
+        },
+        "1010781808": {
+            "filename": "1010781808.wem",
+            "localization": "VO_DiscoveryUploaded01",
+            "event": "DISCOVERY_UPLOADED",
+            "original_transcription": "discovery uploaded",
+            "alias_of": "223423849"
+        },
+        "497090550": {
+            "filename": "497090550.wem",
+            "localization": "VO_DiscoveryUploaded03",
+            "event": "DISCOVERY_UPLOADED",
+            "original_transcription": "discovery uploaded",
+            "alias_of": "223423849"
+        },
+        "474358890": {
+            "filename": "474358890.wem",
+            "localization": "VO_NewFreighterAcquired",
+            "event": "Notify_NewFreighterAcquired",
+            "original_transcription": "new freighter acquired",
+            "alias_of": "299876357"
+        },
+        "334124591": {
+            "filename": "334124591.wem",
+            "localization": "VO_BaseOutRange",
+            "event": "Notify_BaseOutRange",
+            "original_transcription": "base out of range",
+            "alias_of": "965460983"
+        },
+        "974964870": {
+            "filename": "974964870.wem",
+            "localization": "VO_DamageVehicle",
+            "event": "NOTIFY_DamageVehicle",
+            "original_transcription": "damage sustained to vehicle",
+            "alias_of": "579975330"
+        },
+        "43830316": {
+            "filename": "43830316.wem",
+            "localization": "VO_Tech_Repaired",
+            "event": "VO_Tech_Repaired",
+            "original_transcription": "technology repaired",
+            "alias_of": "105331281"
+        },
+        "494454783": {
+            "filename": "494454783.wem",
+            "localization": "VO_PiratesLarge",
+            "event": "Notify_PiratesLarge",
+            "original_transcription": "pirate ship at large: bounty available",
+            "alias_of": "205039265"
+        },
+        "514543818": {
+            "filename": "514543818.wem",
+            "localization": "VO_PiratesSpotted",
+            "event": "Notify_PiratesSpotted",
+            "original_transcription": "pirate spotted: bounty available",
+            "alias_of": "205039265"
+        },
+        "49616634": {
+            "filename": "49616634.wem",
+            "localization": "VO_AttackShipsEngaged",
+            "event": "Notify_AttackShipsEngaged",
+            "original_transcription": "engaging attack ships",
+            "alias_of": "28199458"
+        },
+        "472197709": {
+            "filename": "472197709.wem",
+            "localization": "VO_TargetAquired",
+            "event": "Notify_TargetAcquired",
+            "original_transcription": "target acquired",
+            "alias_of": "510448383"
+        },
+        "780959188": {
+            "filename": "780959188.wem",
+            "localization": "VO_SlotsFail_Suit_Alt01",
+            "event": "NOTIFY_INVENTORY_SUIT_FULL",
+            "original_transcription": "no free slots in suit inventory",
+            "alias_of": "383184645"
+        },
+        "682086836": {
+            "filename": "682086836.wem",
+            "localization": "VO_Item_Received",
+            "event": "NOTIFY_Item_Received",
+            "original_transcription": "item received",
+            "alias_of": "980411923"
+        },
+        "750398819": {
+            "filename": "750398819.wem",
+            "localization": "VO_Product_Transferred",
+            "event": "NOTIFY_TRANSFERRED_PRODUCT",
+            "original_transcription": "product transferred",
+            "alias_of": "159011641"
+        },
+        "431813574": {
+            "filename": "431813574.wem",
+            "localization": "VO_Inv_Transferred",
+            "event": "NOTIFY_INV_TRANSFERRED",
+            "original_transcription": "inventory contents transferred",
+            "alias_of": "159011641"
+        },
+        "769144390": {
+            "filename": "769144390.wem",
+            "localization": "VO_InsufficientResources",
+            "event": "Notify_InsufficientResources",
+            "original_transcription": "insufficient resources",
+            "alias_of": "117536789"
+        },
+        "925087453": {
+            "filename": "925087453.wem",
+            "localization": "VO_Tut_ElementTransfer_Success",
+            "event": "TUT_ELEMENT_TRANSFER_SUCCESS",
+            "original_transcription": "element resources successfully transferred to ship inventory",
+            "alias_of": "159011641"
+        },
+        "969545875": {
+            "filename": "969545875.wem",
+            "localization": "VO_Transferred_Element",
+            "event": "NOTIFY_TRANSFERRED_ELEMENT",
+            "original_transcription": "element resources successfully transferred to ship inventory",
+            "alias_of": "159011641"
+        },
+        "263752892": {
+            "filename": "263752892.wem",
+            "localization": "VO_HomePlanet",
+            "event": "Notify_HomePlanet",
+            "original_transcription": "home planet claimed",
+            "alias_of": "760990899"
+        }
     }
 }

@@ -1,14 +1,8 @@
 # config.py
-from pipeline.localization import t
 import json
-import os
-import shutil
 import sys
 from pathlib import Path
-from llama_cpp import Llama
-from typing import Any
 from .debug_support import record_exception
-import threading
 
 
 def load_json(path: Path) -> dict:
@@ -33,7 +27,7 @@ def deep_merge(base: dict, override: dict) -> dict:
     return result
 
 class SuitVoiceConfig:
-    def __init__(self, init_llm: bool = True):
+    def __init__(self):
         # Anchor to project root (parent of pipeline/)
         root_dir = Path(__file__).parent.parent
         config_dir = root_dir / "config"
@@ -45,6 +39,8 @@ class SuitVoiceConfig:
         self.default_customization = load_json(config_dir / "default_customization.json")
         self.user_customization = load_json(config_dir / "user_customization.json")
         self.panel_customization = load_json(config_dir / "panel_layout.json")
+
+        self.user_customization_file = config_dir / "user_customization.json"
 
         # --- PROJECT METADATA ---
         project_meta = self.environment.get("project", {})
@@ -59,9 +55,13 @@ class SuitVoiceConfig:
         self.version_signature = f"v{v_num} ({v_major}.{v_minor})"
 
         # Repeat after me: never overwrite existing user customized configuration
+        effective_user_customization = {
+            **self.user_customization
+        }
+
         self.customization = deep_merge(
             self.default_customization,
-            self.user_customization
+            effective_user_customization,
         )
 
         # --- RUNTIME SETTINGS ---
@@ -102,89 +102,18 @@ class SuitVoiceConfig:
             d.mkdir(parents=True, exist_ok=True)
 
         # --- PROMPT ASSETS & FILES ---
-        prompting_config_path = self.resolve_json_path(
-            paths.get("llm_prompting_config"),
+
+        self.procedural_data = load_json(self.resolve_json_path(
+            paths.get("procedural_data"),
             root_dir,
-            must_exist=True
-        )
-        self.llm_prompting = load_json(prompting_config_path)
-
-        self.behaviour_rules = {
-            "wordiness": self.llm_prompting.get("wordiness", {}),
-            "tones": self.llm_prompting.get("tones", {}),
-        }
-        files = self.llm_prompting.get("files", {})
-
-        self.transcripts_path = self.resolve_json_path(files.get("transcripts_path"), root_dir, must_exist=True) # JSON for intent mapping
-        self.intent_map = json.loads(self.transcripts_path.read_text(encoding="utf-8")) # JSON for intent mapping
-
-        self.suit_voice_base_path = self.resolve_json_path(files.get("base_prompt"), root_dir, must_exist=True)
-        self.suit_voice_base = self.suit_voice_base_path.read_text(encoding="utf-8")
-
-        self.suit_voice_dynamic_path = self.resolve_json_path(files.get("dynamic_prompt"), root_dir, must_exist=True)
-        self.suit_voice_dynamic = self.suit_voice_dynamic_path.read_text(encoding="utf-8")
-
-        self.suit_voice_combat_path = self.resolve_json_path(files.get("combat_prompt"), root_dir, must_exist=True)
-        self.suit_voice_combat = self.suit_voice_combat_path.read_text(encoding="utf-8")
-
-        self.tokenized_logits_path = self.resolve_json_path(files.get("tokenized_logits_path"), root_dir, must_exist=True)
-        self.logit_banlist = json.loads(self.tokenized_logits_path.read_text(encoding="utf-8"))
-
-        # --- COMBAT / CATEGORY METRIC SETTING ---
-        combat_cfg = self.llm_prompting.get("combat", {})
-        self.milcat_enable_reasoning = combat_cfg.get("allow_reasoning")
-        self.mil_cat = combat_cfg.get("special_categories", [])
-
-        labels = self.llm_prompting.get("category_labels", {})
-        self.units_received = labels.get("units_received")
-        self.units_insufficient = labels.get("units_insufficient")
+            must_exist=True,
+        ))
 
         # --- USER PROFILE & CUSTOMIZATION ---
         self.player_name = self.customization.get("player_name")
-        phrase_settings = self.customization.get("phrase_settings", {})
-
-        self.prompt_categories = self.resolve_json_path(files.get("prompt_categories"), root_dir, must_exist=True)
-        raw_prompt_json = json.loads(self.prompt_categories.read_text(encoding="utf-8"))
-
-        # Preserve full structured descriptions for the Qt control deck
-        self.ui_promptdata = raw_prompt_json
-
-        # Copy all category prompt strings for the AI engine
-        self.promptdata: dict[str, Any] = {
-            key: val
-            for key, val in raw_prompt_json.items()
-            if isinstance(val, str)
-        }
-
 
         locale = (getattr(self, "ui_locale", None) or "en_us").strip().lower()
 
-        behaviours_rel = Path("data") / "localization" / locale / "behaviour_description.json"
-        self.behaviours_description_path = self.resolve_json_path(str(behaviours_rel), root_dir, must_exist=True)
-        raw_behaviours = json.loads(self.behaviours_description_path.read_text(encoding="utf-8"))
-
-        self.behaviour_description = {
-            "wordiness": raw_behaviours.get("wordiness", {}),
-            "tones": raw_behaviours.get("tones", {}),
-        }
-
-        valid_tones = {k.casefold(): k for k in self.behaviour_description["tones"]}
-        raw_tone = phrase_settings.get("tone")
-        if isinstance(raw_tone, str) and raw_tone.casefold() in valid_tones:
-            self.current_tone = valid_tones[raw_tone.casefold()]
-        else:
-            if raw_tone is not None:
-                print(f"[CONFIG WARNING] Unrecognized tone '{raw_tone}' in user_customization.json; leaving untouched.")
-            self.current_tone = raw_tone
-
-        valid_wordiness = {k.casefold(): k for k in self.behaviour_description["wordiness"]}
-        raw_wordiness = phrase_settings.get("wordiness")
-        if isinstance(raw_wordiness, str) and raw_wordiness.casefold() in valid_wordiness:
-            self.current_wordiness = valid_wordiness[raw_wordiness.casefold()]
-        else:
-            if raw_wordiness is not None:
-                print(f"[CONFIG WARNING] Unrecognized wordiness '{raw_wordiness}' in user_customization.json; leaving untouched.")
-            self.current_wordiness = raw_wordiness
         self.voice_effects = self.customization.get("voice_effects", {})
 
         # ====================================================
@@ -228,42 +157,12 @@ class SuitVoiceConfig:
         self.tts_model = self.tts_base_dir / self.tts_model_name
         self.tts_voice_bin = self.tts_base_dir / self.tts_voice_bin_name
 
-        # Network base URL for model downloads
+        # Network base URL for tts downloads
         model_url = self.environment.get("model_url", {})
         self.tts_base_url = model_url.get("tts_base_url")
 
-        # Llama Engine Setup
-        self.models = self.environment.get("models", {})
-        self.llm_model = str(self.resolve_json_path(self.models.get("llm_model"), root_dir, must_exist=True))
-        self._llm_lock = threading.Lock()
-        self.llm = None
-        if init_llm:
-            self.ensure_llm()
-
         self.recent_lines_text = {}  # Runtime session state cache tracker: {wem_id_str: [line1, line2, ...]}
-
-    def ensure_llm(self):
-        if self.llm is not None:
-            return self.llm
-        with self._llm_lock:
-            if self.llm is None:
-                print(t("PIPELINE_NOTIFICATION_001"))
-                self.llm = Llama(
-                    model_path=self.llm_model,
-                    n_ctx=40960,
-                    n_batch=1024,
-                    n_threads=4,
-                    verbose=False,
-                )
-        return self.llm
-
-    def get_tone(self) -> str:
-        return self.current_tone or "Standard"
-
-    def get_wordiness(self, category: str) -> str:
-        if category in self.mil_cat:
-            return "Observer"
-        return self.current_wordiness or "Standard"
+        # See about repurposing this into precedural to force regeneration of repeats.
 
     def resolve_json_path(self, path_str: str, root: Path, must_exist=True) -> Path:
         if not path_str:

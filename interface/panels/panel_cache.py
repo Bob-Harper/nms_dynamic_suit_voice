@@ -3,7 +3,6 @@ import shutil
 from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QApplication,
-    QCheckBox,
     QComboBox,
     QHBoxLayout,
     QLabel,
@@ -19,7 +18,7 @@ from interface.panels.widgets.cache_management import CacheManagementWidget
 from pipeline.debug_support import debug_error_message
 from pipeline.localization import t
 from pipeline.quick_cache import QuickCacheEngine
-
+from pipeline.procedural_index import all_wem_ids, get_index
 
 class CacheTopUpWorker(QThread):
     """Enqueues missing WEM variations off the main UI thread."""
@@ -71,12 +70,11 @@ class ChamberRefreshWorker(QThread):
                 qce = QuickCacheEngine(self.config)
                 self.config.quick_cache = qce
 
-            mod_wems = sorted(self.config.mod_dir.glob("*.wem"))
+            wem_ids = all_wem_ids()
             swapped_instant = 0
             queued_fresh = 0
 
-            for mod_wem in mod_wems:
-                wem_id = mod_wem.stem
+            for wem_id in wem_ids:
                 wem_dir = self.config.quick_cache_dir / wem_id
                 cached_files = sorted(wem_dir.glob("*.wem")) if wem_dir.exists() else []
 
@@ -84,18 +82,16 @@ class ChamberRefreshWorker(QThread):
                     moved = qce.move_cachedfile_to_mod_dir(cached_files[0], self.config.mod_dir, wem_id)
                     if moved is not None:
                         swapped_instant += 1
-                        entry = self.config.intent_map.get(wem_id, {})
-                        if str(entry.get("Used", "")).strip().lower() == "yes":
-                            remaining = len(list(wem_dir.glob("*.wem")))
-                            missing = max(0, self.max_count - remaining)
-                            for _ in range(missing):
-                                qce.enqueue_job(qce._replacement_wrapper, wem_id, wem_dir)
-                else:
-                    if wem_id in self.config.intent_map:
-                        qce.enqueue_job(qce._chamber_replacement_wrapper, wem_id)
-                        queued_fresh += 1
+                        remaining = len(list(wem_dir.glob("*.wem")))
+                        missing = max(0, self.max_count - remaining)
+                        for _ in range(missing):
+                            qce.enqueue_job(qce._replacement_wrapper, wem_id, wem_dir)
 
-            self.finished_chamber_swap.emit(len(mod_wems), swapped_instant, queued_fresh)
+                else:
+                    qce.enqueue_job(qce._chamber_replacement_wrapper, wem_id)
+                    queued_fresh += 1
+
+            self.finished_chamber_swap.emit(len(wem_ids), swapped_instant, queued_fresh)
         except Exception as exc:
             self.failed.emit(debug_error_message(exc, t("UI_PANEL_CACHE_002")))
 
@@ -144,11 +140,8 @@ class CachePanel(QWidget):
 
         meta_row = QHBoxLayout()
         self.wem_status_label = QLabel(t("UI_PANEL_CACHE_006", existing=0, max_count=16))
-        self.used_checkbox = QCheckBox(t("UI_PANEL_CACHE_007"))
-        self.used_checkbox.toggled.connect(self._on_used_toggled)
         meta_row.addWidget(self.wem_status_label)
         meta_row.addStretch()
-        meta_row.addWidget(self.used_checkbox)
         wem_layout.addLayout(meta_row)
 
         # Row 1: Selected WEM Purge / Top Up
@@ -163,7 +156,7 @@ class CachePanel(QWidget):
         selected_btn_row.addWidget(self.topup_selected_btn)
         wem_layout.addLayout(selected_btn_row)
 
-        # Row 2: All Confirmed 'Used' Purge / Top Up
+        # Row 2: All Purge / Top Up
         used_btn_row = QHBoxLayout()
         self.purge_used_btn = QPushButton(t("UI_PANEL_CACHE_010"))
         self.purge_used_btn.clicked.connect(self._purge_all_used_wems)
@@ -226,16 +219,17 @@ class CachePanel(QWidget):
         self.wem_selector.blockSignals(True)
         self.wem_selector.clear()
 
-        intent_map = getattr(self.config, "intent_map", {})
-        for wem_id, data in sorted(intent_map.items(), key=lambda item: str(item[0])):
-            phrase = data.get("Transcription", "").strip()
-            used_tag = "" if str(data.get("Used", "")).strip().lower() == "yes" else f" {t('UI_PANEL_CACHE_015')}"
-            display_text = f"{wem_id} — {phrase}{used_tag}"
+        intents, _, _ = get_index()
+        for wem_id in sorted(intents.keys(), key=int):
+            phrase = str(intents[wem_id].get("original_transcription") or "").strip()
+            vo_name = str(intents[wem_id].get("localization") or "").strip()
+            display_text = f"{wem_id} — {vo_name} — {phrase}" if phrase else f"{wem_id} — {vo_name} — EXTERNAL REALITY ERROR"
             self.wem_selector.addItem(display_text, userData=str(wem_id))
 
         self.wem_selector.blockSignals(False)
         if self.wem_selector.count() > 0:
             self._on_wem_selected(0)
+
 
     def _current_wem_id(self):
         idx = self.wem_selector.currentIndex()
@@ -247,14 +241,6 @@ class CachePanel(QWidget):
         wem_id = self._current_wem_id()
         if not wem_id:
             return
-
-        entry = self.config.intent_map.get(wem_id, {})
-        is_used = str(entry.get("Used", "")).strip().lower() == "yes"
-
-        self.used_checkbox.blockSignals(True)
-        self.used_checkbox.setChecked(is_used)
-        self.used_checkbox.blockSignals(False)
-
         self._refresh_selected_wem_stats()
 
     def _refresh_selected_wem_stats(self):
@@ -268,24 +254,12 @@ class CachePanel(QWidget):
             t("UI_PANEL_CACHE_016", wem_id=wem_id, existing=existing, max_count=max_count)
         )
 
-    def _on_used_toggled(self, checked):
-        wem_id = self._current_wem_id()
-        if not wem_id or wem_id not in self.config.intent_map:
-            return
-
-        new_val = "Yes" if checked else "No"
-        self.config.intent_map[wem_id]["Used"] = new_val
-
-        idx = self.wem_selector.currentIndex()
-        phrase = self.config.intent_map[wem_id].get("Transcription", "").strip()
-        used_tag = "" if checked else f" {t('UI_PANEL_CACHE_015')}"
-        self.wem_selector.setItemText(idx, f"{wem_id} — {phrase}{used_tag}")
-
-        if hasattr(self.config, "save_intent_map"):
-            self.config.save_intent_map()
-
     def _is_core_engaged(self) -> bool:
-        if getattr(self.config, "llm", None) is None:
+
+        engine = getattr(self.config.ui_console, "engine_thread", None)
+
+        if engine is None or not engine.isRunning() or not engine.running:
+
             QMessageBox.warning(
                 self,
                 t("UI_PANEL_CACHE_017"),
@@ -332,14 +306,7 @@ class CachePanel(QWidget):
             )
 
     def _purge_all_used_wems(self):
-        used_ids = [
-            str(wem_id)
-            for wem_id, data in self.config.intent_map.items()
-            if str(data.get("Used", "")).strip().lower() == "yes"
-        ]
-        if not used_ids:
-            QMessageBox.information(self, t("UI_PANEL_CACHE_026"), t("UI_PANEL_CACHE_027"))
-            return
+        used_ids = list(self.config.intent_map.keys())
 
         answer = QMessageBox.question(
             self,
@@ -387,14 +354,7 @@ class CachePanel(QWidget):
     def _topup_all_used_wems(self):
         if not self._is_core_engaged():
             return
-        used_ids = [
-            str(wem_id)
-            for wem_id, data in self.config.intent_map.items()
-            if str(data.get("Used", "")).strip().lower() == "yes"
-        ]
-        if not used_ids:
-            QMessageBox.information(self, t("UI_PANEL_CACHE_026"), t("UI_PANEL_CACHE_027"))
-            return
+        used_ids = list(self.config.intent_map.keys())
 
         max_count = self.global_cache_widget.cache_horizon_spin.value()
         answer = QMessageBox.question(

@@ -1,6 +1,5 @@
 # interface/panels/panel_1_profile.py
 import json
-from pathlib import Path
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit, QComboBox
@@ -116,6 +115,7 @@ class ProfilePanel(QWidget):
         briefing_group.setStyleSheet(card_style)
         brief_layout = QVBoxLayout(briefing_group)
         brief_layout.setContentsMargins(15, 15, 15, 15)
+        brief_layout.setAlignment(Qt.AlignmentFlag.AlignTop)
 
         brief_header = QLabel(t("UI_PANEL_PROFILE_007"))
         brief_header.setStyleSheet(header_style)
@@ -129,120 +129,8 @@ class ProfilePanel(QWidget):
 
         brief_layout.addWidget(brief_header)
         brief_layout.addWidget(self.welcome_label)
+        brief_layout.addStretch()
         layout.addWidget(briefing_group, stretch=1)
-
-        # --- BOTTOM CARD: 2-Column Companion Preferences ---
-        prefs_group = QWidget()
-        prefs_group.setStyleSheet(card_style)
-        prefs_layout = QVBoxLayout(prefs_group)
-        prefs_layout.setContentsMargins(15, 15, 15, 15)
-
-        prefs_header = QLabel(t("UI_PANEL_PROFILE_008"))
-        prefs_header.setStyleSheet(header_style)
-        prefs_layout.addWidget(prefs_header)
-
-        columns_frame = QWidget()
-        columns_frame.setStyleSheet("border: none; background: transparent;")
-        columns_layout = QHBoxLayout(columns_frame)
-        columns_layout.setContentsMargins(0, 5, 0, 0)
-        columns_layout.setSpacing(24)
-
-        # Left Column: Tone & Verbiage Style
-        left_col = QVBoxLayout()
-        left_col.setSpacing(10)
-
-        tone_row = QHBoxLayout()
-        tone_title_label = QLabel(t("UI_PANEL_PROFILE_009"))
-        tone_title_label.setMinimumWidth(165)
-        self.tone_combo = QComboBox()
-
-        if self.config and hasattr(self.config, "behaviour_rules"):
-            for tone_key in self.config.behaviour_rules.get("tones", {}).keys():
-                label_key = f"tones.{tone_key}.label"
-                translated_label = t(label_key)
-                display_label = translated_label if translated_label != label_key else tone_key
-                self.tone_combo.addItem(display_label, tone_key)
-
-        self.tone_combo.setMinimumWidth(190)
-        self.tone_combo.setStyleSheet(combo_style)
-        self.tone_combo.currentTextChanged.connect(self._update_live_descriptions)
-        tone_row.addWidget(tone_title_label)
-        tone_row.addWidget(self.tone_combo)
-        tone_row.addStretch()
-        left_col.addLayout(tone_row)
-
-        self.tone_desc_label = QLabel()
-        self.tone_desc_label.setWordWrap(True)
-        self.tone_desc_label.setStyleSheet(
-            "color: #5c6773; font-size: 11px; font-style: italic; border: none; padding-left: 170px;"
-        )
-        left_col.addWidget(self.tone_desc_label)
-
-        word_row = QHBoxLayout()
-        word_title_label = QLabel(t("UI_PANEL_PROFILE_010"))
-        word_title_label.setMinimumWidth(165)
-        self.wordiness_combo = QComboBox()
-
-        if self.config and hasattr(self.config, "behaviour_rules"):
-            for wordiness_key in self.config.behaviour_rules.get("wordiness", {}).keys():
-                label_key = f"wordiness.{wordiness_key}.label"
-                translated_label = t(label_key)
-                display_label = translated_label if translated_label != label_key else wordiness_key
-                self.wordiness_combo.addItem(display_label, wordiness_key)
-
-        self.wordiness_combo.setMinimumWidth(190)
-        self.wordiness_combo.setStyleSheet(combo_style)
-        self.wordiness_combo.currentTextChanged.connect(self._update_live_descriptions)
-        word_row.addWidget(word_title_label)
-        word_row.addWidget(self.wordiness_combo)
-        word_row.addStretch()
-        left_col.addLayout(word_row)
-
-        self.wordiness_desc_label = QLabel()
-        self.wordiness_desc_label.setWordWrap(True)
-        self.wordiness_desc_label.setStyleSheet(
-            "color: #5c6773; font-size: 11px; font-style: italic; border: none; padding-left: 170px;"
-        )
-        left_col.addWidget(self.wordiness_desc_label)
-        left_col.addStretch()
-
-        # Right Column: Exosuit Voice Language (Groundwork / Coming Soon)
-        right_col = QVBoxLayout()
-        right_col.setSpacing(10)
-
-        voice_lang_row = QHBoxLayout()
-        voice_lang_label = QLabel(t("UI_PANEL_PROFILE_011"))
-        voice_lang_label.setMinimumWidth(155)
-
-        self.voice_locale_combo = QComboBox()
-        self.voice_locale_combo.setMinimumWidth(190)
-        self.voice_locale_combo.setStyleSheet(
-            "background-color: #0c0c0e; "
-            "border: 1px solid #1f2430; "
-            "border-radius: 4px; "
-            "padding: 6px; "
-            "color: #66666d;"
-        )
-        self.voice_locale_combo.addItem(t("UI_PANEL_PROFILE_012"), "en_us")
-        self.voice_locale_combo.setEnabled(False)
-
-        voice_lang_row.addWidget(voice_lang_label)
-        voice_lang_row.addWidget(self.voice_locale_combo)
-        voice_lang_row.addStretch()
-        right_col.addLayout(voice_lang_row)
-
-        voice_lang_desc = QLabel(t("UI_PANEL_PROFILE_013"))
-        voice_lang_desc.setWordWrap(True)
-        voice_lang_desc.setStyleSheet(
-            "color: #5c6773; font-size: 11px; font-style: italic; border: none; padding-left: 160px;"
-        )
-        right_col.addWidget(voice_lang_desc)
-        right_col.addStretch()
-
-        columns_layout.addLayout(left_col, stretch=3)
-        columns_layout.addLayout(right_col, stretch=2)
-        prefs_layout.addWidget(columns_frame)
-        layout.addWidget(prefs_group)
 
     def _populate_ui_locales(self):
         """Scans data/localization/ for installed locale folders and populates the dropdown."""
@@ -294,14 +182,6 @@ class ProfilePanel(QWidget):
 
         self.name_entry.setText(self.config.player_name)
 
-        tone_idx = self.tone_combo.findData(self.config.current_tone)
-        if tone_idx != -1:
-            self.tone_combo.setCurrentIndex(tone_idx)
-
-        word_idx = self.wordiness_combo.findData(self.config.current_wordiness)
-        if word_idx != -1:
-            self.wordiness_combo.setCurrentIndex(word_idx)
-
         ui_locale = (
             self.config.customization.get("ui_locale")
             or get_language()
@@ -324,37 +204,8 @@ class ProfilePanel(QWidget):
             engage_btn=t("UI_DECK_INIT_009"),
         )
         self.welcome_label.setText(welcome_text)
-        self._update_live_descriptions()
 
-    def _update_live_descriptions(self, _index=None):
-        if not self.config or not hasattr(self.config, "behaviour_rules"):
-            return
 
-        chosen_tone = self.tone_combo.currentData()
-        chosen_wordiness = self.wordiness_combo.currentData()
-
-        t_key = f"tones.{chosen_tone}.description"
-        t_localized = t(t_key) if chosen_tone else ""
-        t_desc = (
-            t_localized
-            if chosen_tone and t_localized != t_key
-            else self.config.behaviour_rules.get("tones", {}).get(chosen_tone, {}).get("description")
-        )
-
-        w_key = f"wordiness.{chosen_wordiness}.description"
-        w_localized = t(w_key) if chosen_wordiness else ""
-        w_desc = (
-            w_localized
-            if chosen_wordiness and w_localized != w_key
-            else self.config.behaviour_rules.get("wordiness", {}).get(chosen_wordiness, {}).get("description")
-        )
-
-        self.tone_desc_label.setText(
-            t("UI_PANEL_PROFILE_015", desc=t_desc) if t_desc else t("UI_PANEL_PROFILE_016")
-        )
-        self.wordiness_desc_label.setText(
-            t("UI_PANEL_PROFILE_017", desc=w_desc) if w_desc else t("UI_PANEL_PROFILE_018")
-        )
 
     def gather_settings(self):
         if not self.config:
@@ -366,15 +217,5 @@ class ProfilePanel(QWidget):
         self.config.user_customization["ui_locale"] = selected_ui_locale
         set_language(selected_ui_locale)
 
-        if "voice_locale" not in self.config.user_customization:
-            self.config.user_customization["voice_locale"] = (
-                self.voice_locale_combo.currentData() or "en_us"
-            )
-
         if "phrase_settings" not in self.config.user_customization:
             self.config.user_customization["phrase_settings"] = {}
-
-        if self.tone_combo.currentData() is not None:
-            self.config.user_customization["phrase_settings"]["tone"] = self.tone_combo.currentData()
-        if self.wordiness_combo.currentData() is not None:
-            self.config.user_customization["phrase_settings"]["wordiness"] = self.wordiness_combo.currentData()

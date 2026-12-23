@@ -4,10 +4,6 @@
     "player_name": "Traveller",
     "ui_locale": "en_us",
     "voice_locale": "en_us",
-    "phrase_settings": {
-        "tone": "Standard",
-        "wordiness": "Standard"
-    },
     "voice_effects": {
         "base_voice": "am_adam",
         "loudness_target": -11.0,

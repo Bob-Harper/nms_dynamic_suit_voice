@@ -1,16 +1,11 @@
 # pipeline\nms_dynamic_suit_voice_pipeline.py
 from pipeline.localization import t
-import os
-import win32con
-import win32file
-import win32event
 from time import sleep
-from pathlib import Path
 
 from .quick_cache import QuickCacheEngine
 from .debug_support import record_exception
 
-def watch_wems(engine, config, console_pipe=None):
+def watch_wems(engine, config):
 
     # --- PHASE 1: Initialize Kokoro-TTS Engine ---
     if not engine.running:
@@ -30,26 +25,10 @@ def watch_wems(engine, config, console_pipe=None):
 
     config.tts_model = Kokoro(str(model_path), str(voices_path))
 
-    # --- PHASE 2: Initialize Llama-cpp Core Engine weights ---
-    if not engine.running:
-        return
-    engine.update_status("PIPELINE_NOTIFICATION_003")
-
-    from llama_cpp import Llama
-    if not engine.running:
-        return
-    config.llm = Llama(
-        model_path=config.llm_model,
-        n_ctx=40960,
-        n_batch=1024,
-        n_threads=4,
-        verbose=False
-    )
-
     # --- PHASE 3: Verify Filesystem Watches ---
     if not engine.running:
         return
-    engine.update_status("PIPELINE_NOTIFICATION_004")
+    engine.update_status("PIPELINE_NOTIFICATION_004") # "Verifying Directories"
     mod_dir = config.mod_dir
     if not mod_dir or not mod_dir.exists():
         raise FileNotFoundError(f"Mod directory does not exist: {mod_dir}")
@@ -60,24 +39,9 @@ def watch_wems(engine, config, console_pipe=None):
     from .oplock_watch import OplockWatch
     watcher = OplockWatch()
 
-    # CENTRALIZED ASSET FILTERING: Pull only the frequently used voice line IDs
-    try:
-        # config.intent_map holds loaded nms_suit_voice_transcripts.json data dictionary
-        active_voice_profiles = config.intent_map
-
-        # Filter the dictionary keys down to assets explicitly marked as Used == Yes
-        frequently_used_ids = {
-            wem_id for wem_id, metadata in active_voice_profiles.items()
-            if metadata.get("Used") == "Yes"
-        }
-    except Exception as e:
-        print(f"[WATCHER CORE WARNING]: Failed filtering via 'Used' flag, falling back to all keys: {e}")
-        frequently_used_ids = set(config.intent_map.keys())
-
     # Map out the file list matching active intent tracking targets
     tracked_ids = [
         f3.stem for f3 in mod_dir.glob("*.wem")
-        if f3.stem in frequently_used_ids
     ]
 
     watcher.set_target(mod_dir, tracked_ids)

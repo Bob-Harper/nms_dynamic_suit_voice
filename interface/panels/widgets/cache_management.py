@@ -1,5 +1,4 @@
 # interface/panels/widgets/cache_management.py
-import shutil
 from pathlib import Path
 
 from PySide6.QtWidgets import (
@@ -169,12 +168,10 @@ class CacheManagementWidget(QWidget):
             for directory in directories:
                 if not directory.exists():
                     continue
-                for item in directory.iterdir():
-                    if item.is_symlink() or item.is_file():
+                for item in directory.rglob("*"):
+                    if item.is_file() or item.is_symlink():
                         item.unlink()
-                    elif item.is_dir():
-                        shutil.rmtree(item)
-                    removed_count += 1
+            removed_count += 1
         except (OSError, ValueError) as error:
             message = debug_error_message(error, "Purging cache storage")
             QMessageBox.critical(

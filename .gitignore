@@ -10,10 +10,8 @@ __pycache__/
 /logs/
 # Ignore all models and binaries and temporary install files
 assets/wav2wem
-assets/qwen3_4b_q8_0/
 assets/weights
 assets/*.zip
-assets/gemma
 # But keep icons/images
 !assets/**/*.png
 !assets/**/*.ico
@@ -22,7 +20,3 @@ assets/gemma
 # Installer will create the config files only if they do not exist
 config/user_customization.json
 config/environment_config.json
-
-# Debugging dir for specific issues regarding hotswappable voice files, uses it's own separate file
-DYNAMIC_SUIT_VOICE/GLOBALS
-onnxmodels.txt

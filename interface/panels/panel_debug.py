@@ -4,7 +4,7 @@ import json
 import shutil
 import webbrowser
 from pathlib import Path
-from PySide6.QtCore import Qt, Slot
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QLineEdit,
     QPushButton, QTextEdit, QStackedWidget, QComboBox

@@ -5,7 +5,6 @@ import re
 import shutil
 import subprocess
 import sys
-import traceback
 from pathlib import Path
 from typing import Protocol, cast
 
@@ -72,8 +71,10 @@ class InstallerTranslator:
                     pass
             return text
 
+
 translator = InstallerTranslator(ROOT_DIR / "data" / "localization")
 t = translator.t
+
 
 def discover_locales() -> list[tuple[str, str]]:
     """Returns [(code, display_name), ...] sorted by folder name."""
@@ -114,12 +115,12 @@ def choose_language(default_code: str = "en_us") -> str:
     # If only 1 pack exists, no need to pester them unless you want to
     if len(locales) == 1:
         return apply_locale(locales[0][0])
-
+    # The following is not localized as it takes place before localization
     print(
         "\nSelecting a language here updates ui_locale in user_customization.json"
         "\n(other saved settings are preserved, and ui_locale can be changed later)"
         "\nChoose a language:"
-        )
+    )
     default_idx = 1
     for idx, (code, label) in enumerate(locales, start=1):
         if code == default_code:
@@ -266,13 +267,8 @@ def install_reqs():
     print(t("INSTALL_019"))
     run([str(python_exe), "-m", "pip", "install", "winshell", "comtypes"], t("INSTALL_020"))
 
-    target_url = "https://abetlen.github.io/llama-cpp-python/whl/cpu"
-    print(t("INSTALL_021"))
-
     run([
         str(python_exe), "-m", "pip", "install",
-        "--only-binary=llama-cpp-python",
-        "--extra-index-url", target_url,
         "-r", str(requirements_file)
     ], t("INSTALL_022"))
 
@@ -291,7 +287,7 @@ def install_reqs():
 # -------------------------
 # Step: Validate Configuration
 # -------------------------
-def validate_configuration_layer(locale_code: str = "en_us"):
+def validate_configuration_layer(locale_code: str = "en_us", dialogue_generator: str = "procedural"):
     config_dir = ROOT_DIR / "config"
     config_dir.mkdir(parents=True, exist_ok=True)
 
@@ -335,87 +331,16 @@ def validate_configuration_layer(locale_code: str = "en_us"):
 
         if cfg_path == user_config_path and isinstance(loaded_data, dict):
             chosen_ui = (locale_code or "en_us").strip().lower()
+
+            changed = False
             if loaded_data.get("ui_locale") != chosen_ui:
                 loaded_data["ui_locale"] = chosen_ui
+                changed = True
+
+            if changed:
                 with open(user_config_path, "w", encoding="utf-8") as f:
                     json.dump(loaded_data, f, indent=4, ensure_ascii=False)
                     f.write("\n")
-
-
-# -------------------------
-# Step: Download LLM model (In-lined, no recursive subprocess calls)
-# -------------------------
-def download_model():
-    project_root = ROOT_DIR
-
-    config_dir = project_root / "config"
-    env_config_path = config_dir / "environment_config.json"
-
-    if not env_config_path.exists():
-        print(t("INSTALL_033", path=env_config_path))
-        sys.exit(1)
-
-    with open(env_config_path, "r", encoding="utf-8") as f:
-        env_data = json.load(f)
-
-    models_cfg = env_data.get("models", {})
-    llm_model_setting = models_cfg.get("llm_model")
-
-    model_urls = env_data.get("model_url", {})
-    url = model_urls.get("qwen3_4b_q8_0")
-
-    if not llm_model_setting or not url:
-        print(t("INSTALL_034"))
-        sys.exit(1)
-
-    target_file = project_root / Path(llm_model_setting.strip('"'))
-    model_dir = target_file.parent
-    model_dir.mkdir(parents=True, exist_ok=True)
-
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
-    import requests # import here to prevent edge case issues with venv handoff
-    expected_size = 0
-    try:
-        head_resp = requests.head(url, headers=headers, allow_redirects=True, timeout=15)
-        if head_resp.ok:
-            expected_size = int(head_resp.headers.get("content-length") or 0)
-    except Exception:
-        expected_size = 0
-
-    if target_file.exists():
-        actual_size = target_file.stat().st_size
-        if expected_size > 0 and actual_size == expected_size:
-            print(t("INSTALL_035"))
-            return
-        if actual_size > 0:
-            print(t("INSTALL_036"))
-            target_file.unlink()
-
-    print(t("INSTALL_037", path=target_file))
-
-    # reuse the request headers from the model check.
-    with requests.get(url, headers=headers, stream=True) as r:
-        r.raise_for_status()
-        total_size = int(r.headers.get("content-length", 0))
-        downloaded = 0
-
-        with open(target_file, "wb") as f:
-            for chunk in r.iter_content(chunk_size=1024 * 1024):
-                if chunk:
-                    f.write(chunk)
-                    downloaded += len(chunk)
-                    if downloaded % (50 * 1024 * 1024) < (1024 * 1024):
-                        mb_done = downloaded / (1024 * 1024)
-                        if total_size:
-                            mb_total = total_size / (1024 * 1024)
-                            print(
-                                t("INSTALL_038", done=f"{mb_done:.1f}", total=f"{mb_total:.1f}"),
-                                end="\r",
-                            )
-                        else:
-                            print(t("INSTALL_039", done=f"{mb_done:.1f}"), end="\r")
-
-    print(t("INSTALL_040"))
 
 
 # -------------------------
@@ -588,22 +513,22 @@ def create_shortcuts():
         ]
 
         for item in shortcuts_to_build:
-                    shortcut_path = desktop / item["name"]
-                    link = cast(
-                        _ShellLinkW,
-                        pythoncom.CoCreateInstance(
-                            shell.CLSID_ShellLink,
-                            None,
-                            pythoncom.CLSCTX_INPROC_SERVER,
-                            shell.IID_IShellLinkW,
-                        ),
-                    )
-                    link.SetPath(item["target"])
-                    link.SetArguments(item["args"])
-                    link.SetWorkingDirectory(str(root_dir))
-                    if item["icon"]:
-                        link.SetIconLocation(item["icon"], 0)
-                    link.QueryInterface(pythoncom.IID_IPersistFile).Save(str(shortcut_path), 0)
+            shortcut_path = desktop / item["name"]
+            link = cast(
+                _ShellLinkW,
+                pythoncom.CoCreateInstance(
+                    shell.CLSID_ShellLink,
+                    None,
+                    pythoncom.CLSCTX_INPROC_SERVER,
+                    shell.IID_IShellLinkW,
+                ),
+            )
+            link.SetPath(item["target"])
+            link.SetArguments(item["args"])
+            link.SetWorkingDirectory(str(root_dir))
+            if item["icon"]:
+                link.SetIconLocation(item["icon"], 0)
+            link.QueryInterface(pythoncom.IID_IPersistFile).Save(str(shortcut_path), 0)
 
         print(t("INSTALL_057", path=desktop))
         return True
@@ -612,7 +537,7 @@ def create_shortcuts():
         print(t("INSTALL_058", error_type=type(e).__name__, error=e))
         print(t("INSTALL_059", path=ROOT_DIR / "launch_nms_dsv.py"))
         return False
-        return False
+
 
 def _restart_installer_in_venv(mode: str, locale_code: str):
     project_root = ROOT_DIR
@@ -668,10 +593,7 @@ def main():
         step(t("INSTALL_065"), check_git, t("INSTALL_066"))
 
         step(t("INSTALL_067"), setup_venv, t("INSTALL_068"))
-        handoff_status = _restart_installer_in_venv(
-            "auto" if AUTOALL else "guided",
-            locale_code,
-        )
+        handoff_status = _restart_installer_in_venv("auto" if AUTOALL else "guided", locale_code)
         if handoff_status is not None:
             sys.exit(handoff_status)
         print(t("INSTALL_069", interpreter=sys.executable))
@@ -685,19 +607,17 @@ def main():
     step(t("INSTALL_070"), install_reqs, t("INSTALL_071"))
 
     step(
-            t("INSTALL_072"),
-            lambda: validate_configuration_layer(locale_code),
-            t("INSTALL_073"),
-        )
+        t("INSTALL_072"),
+        lambda: validate_configuration_layer(locale_code),
+        t("INSTALL_073"),
+    )
 
-    step(t("INSTALL_074"), download_model, t("INSTALL_075"))
 
     step(t("INSTALL_076"), copy_starter_wems, t("INSTALL_077"))
 
     step(t("INSTALL_078"), warmup_tts, t("INSTALL_079"))
 
     if not step(t("INSTALL_080"), automate_audio_compiler_provisioning, t("INSTALL_081")):
-
         sys.exit(1)
     step(t("INSTALL_082"), create_shortcuts, t("INSTALL_083"))
 

@@ -1,9 +1,7 @@
 # pipeline/warmup_tts.py
 from pipeline.localization import t
 import json
-import os
 import sys
-import warnings
 import hashlib
 from pathlib import Path
 

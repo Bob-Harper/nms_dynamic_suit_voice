@@ -1,14 +1,10 @@
 # interface/panels/panel_4_models.py
-import sys
-import json
-import shutil
 import threading
-import time
 import requests
 from pathlib import Path
 from PySide6.QtCore import Qt, Signal, Slot
 from PySide6.QtWidgets import (
-    QWidget, QVBoxLayout, QHBoxLayout, QLabel, QListWidget, QPushButton, QFrame, QMessageBox, QProgressBar
+    QWidget, QVBoxLayout, QHBoxLayout, QLabel, QListWidget, QPushButton, QMessageBox, QProgressBar
 )
 from pipeline.debug_support import debug_error_message, record_exception
 from pipeline.localization import t

@@ -17,7 +17,7 @@
         "enable_rate": true,
         "enable_formant": true
     },
-    "gek_ninip_merchant": {
+    "gek_nipnip_merchant": {
         "target_model": "kokoro-v1.0.fp16.onnx",
         "base_voice": "am_adam",
         "loudness_target": -11.0,

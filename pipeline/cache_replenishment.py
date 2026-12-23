@@ -1,8 +1,7 @@
 # pipeline\cache_replenishment.py
 from pathlib import Path
 from datetime import datetime
-from .llm_utils import reword_phrase
-from .prompt_utils import build_suit_prompt
+from .procedural_utils import generate
 from .tts_utils import run_tts
 from .dsv2wem_convert import convert_to_wem
 
@@ -12,18 +11,7 @@ def generate_replacement_voice_line(config, wem_id, output_path: Path):
     Generate a new WEM for either cache or immediate use.
     - output_path: directory where WEM should be saved (cache dir or mod_dir)
     """
-
-    if wem_id not in config.intent_map:
-        print(f"[cache_replacement.py] No intent entry for WEM ID {wem_id}")
-        return None
-
-    intent_entry = config.intent_map[wem_id]
-    original_phrase = intent_entry["Transcription"]
-    category = intent_entry["Category"]
-    intent = intent_entry["Intent"]
-
-    final_prompt = build_suit_prompt(config, category, intent, original_phrase, wem_id)
-    reworded = reword_phrase(config, wem_id, original_phrase, intent, final_prompt)
+    reworded = generate(wem_id).replace("--name--", config.player_name)
 
     temp_wav_path = run_tts(config, reworded, wem_id)
 

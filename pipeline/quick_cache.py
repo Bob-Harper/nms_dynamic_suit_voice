@@ -82,8 +82,7 @@ class QuickCacheEngine:
         if generated and generated.exists():
             self.move_cachedfile_to_mod_dir(generated, self.config.mod_dir, str(wem_id))
             if str(wem_id) in self.config.intent_map:
-                if self.config.intent_map[str(wem_id)].get("Used", "").strip().lower() == "yes":
-                    self.enqueue_job(self._replacement_wrapper, str(wem_id), wem_dir)
+                self.enqueue_job(self._replacement_wrapper, str(wem_id), wem_dir)
 
     def move_cachedfile_to_mod_dir(self, src_path: Path, mod_dir: Path, wem_id: str) -> Path | None:
         """moves an available compiled WEM asset directly into the No Man's Sky mods directory."""
@@ -114,11 +113,6 @@ class QuickCacheEngine:
 
         id_str = str(wem_id).strip()
 
-        should_pre_cache = False
-        if id_str in self.config.intent_map:
-            status_flag = self.config.intent_map[id_str].get("Used").strip().lower()
-            should_pre_cache = (status_flag == "yes")
-
         cached_files = sorted(wem_dir.glob("*.wem"))
 
         with self._jobs_lock:
@@ -127,10 +121,9 @@ class QuickCacheEngine:
         current_inventory = len(cached_files) + pending_jobs
 
         if cached_files:
-            if should_pre_cache:
-                missing_count = max(0, self.config.quick_cache_max - current_inventory)
-                for _ in range(missing_count):
-                    self.enqueue_job(self._replacement_wrapper, wem_id, wem_dir)
+            missing_count = max(0, self.config.quick_cache_max - current_inventory)
+            for _ in range(missing_count):
+                self.enqueue_job(self._replacement_wrapper, wem_id, wem_dir)
             return cached_files[0]
         if pending_jobs == 0:
             self.enqueue_job(self._replacement_wrapper, wem_id, wem_dir)
@@ -139,14 +132,13 @@ class QuickCacheEngine:
             sleep(0.1)
             cached_files = sorted(wem_dir.glob("*.wem"))
             if cached_files:
-                if should_pre_cache:
-                    with self._jobs_lock:
-                        latest_pending = self._active_jobs_count.get(id_str, 0)
-                    net_total = len(cached_files) + latest_pending
-                    missing_count = max(0, self.config.quick_cache_max - net_total)
-                    for _ in range(missing_count):
-                        self.enqueue_job(self._replacement_wrapper, wem_id, wem_dir)
-                return cached_files[0]
+                with self._jobs_lock:
+                    latest_pending = self._active_jobs_count.get(id_str, 0)
+                net_total = len(cached_files) + latest_pending
+                missing_count = max(0, self.config.quick_cache_max - net_total)
+                for _ in range(missing_count):
+                    self.enqueue_job(self._replacement_wrapper, wem_id, wem_dir)
+            return cached_files[0]
 
 if __name__ == "__main__":
     import sys

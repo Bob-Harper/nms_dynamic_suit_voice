@@ -7,7 +7,6 @@ import hashlib
 import threading
 import tempfile
 from pathlib import Path
-import warnings
 
 # Observe there are some elements normally handled by SuitVoiceConfig but need to resolve BEFORE it is loaded.
 # This is okay, to ensure fast loading interface and tray icon.
@@ -26,11 +25,11 @@ from PySide6.QtWidgets import (
     QTabWidget, QPushButton, QMessageBox, QLabel, QFrame, QProgressBar,
     QMenu, QSystemTrayIcon, QTextEdit
 )
-from interface.panels.widgets.config_io import write_json_atomic
+from interface.panels.widgets.shared import write_json_atomic
 from pipeline.debug_support import (
     debug_error_message,
     install_exception_hooks,
-    record_exception,
+
 )
 from pipeline.localization import t
 
@@ -76,7 +75,7 @@ class ConfigLoaderWorker(QThread):
         print(f"[LAUNCHER BACKGROUND]: {t('UI_DECK_INIT_001')}")
         try:
             from pipeline.config import SuitVoiceConfig
-            config_instance = SuitVoiceConfig(init_llm=False)
+            config_instance = SuitVoiceConfig()
         except Exception as error:
             self.config_failed_signal.emit(
                 debug_error_message(error, t("UI_DECK_INIT_002"), include_details=True)
