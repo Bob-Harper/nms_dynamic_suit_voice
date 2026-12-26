@@ -11,7 +11,7 @@ def generate_replacement_voice_line(config, wem_id, output_path: Path):
     Generate a new WEM for either cache or immediate use.
     - output_path: directory where WEM should be saved (cache dir or mod_dir)
     """
-    reworded = generate(wem_id).replace("--name--", config.player_name)
+    reworded = generate(config, wem_id).replace("--name--", config.player_name)
 
     temp_wav_path = run_tts(config, reworded, wem_id)
 

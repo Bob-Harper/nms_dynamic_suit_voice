@@ -3,7 +3,19 @@
     "tts_voice_bin": "voices-v1.0.bin",
     "player_name": "Traveller",
     "ui_locale": "en_us",
-    "voice_locale": "en_us",
+    "procedural_prefs": {
+        "default_address_chance": 100.0,
+        "default_title_chance": 100.0,
+        "default_append_chance": 100.0,
+        "spoken_keys": [
+            "prepend",
+            "description",
+            "subject",
+            "connector",
+            "action",
+            "append"
+        ]
+    },
     "voice_effects": {
         "base_voice": "am_adam",
         "loudness_target": -11.0,

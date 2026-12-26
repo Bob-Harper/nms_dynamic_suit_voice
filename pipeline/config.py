@@ -108,6 +108,8 @@ class SuitVoiceConfig:
             root_dir,
             must_exist=True,
         ))
+        self.procedural_index = None
+        self.procedural_prefs = self.customization.get("procedural_prefs", {})
 
         # --- USER PROFILE & CUSTOMIZATION ---
         self.player_name = self.customization.get("player_name")

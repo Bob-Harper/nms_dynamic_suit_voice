@@ -2,24 +2,7 @@
 import re
 import json
 import random
-from functools import lru_cache
 from pathlib import Path
-
-PROCEDURAL_FILE = Path("data/procedural/consolidated.json")
-
-# The ONLY block keys that are ever spoken, in grammar order (the JSON key order decides the order).
-# Anything else in a block is metadata/notes and is never spoken directly by build_from_block.
-SPOKEN_KEYS = ("prepend", "description", "subject", "connector", "action", "append")
-
-DEFAULT_ADDRESS_CHANCE = 25.0
-TITLE_CHANCE = 10.0
-DEFAULT_APPEND_CHANCE = 30.0
-
-
-@lru_cache(maxsize=1)
-def load_procedural_data():
-    with open(PROCEDURAL_FILE, encoding="utf-8") as f:
-        return json.load(f)
 
 
 # ---------------------------------------------------------------- indexing
@@ -45,15 +28,22 @@ def _collect_blocks(obj, out, groups, parent=None):
             _collect_blocks(value, out, groups, key)
 
 
-@lru_cache(maxsize=1)
-def _build_index():
-    """Built once: intents, blocks, aliases, and which group each block sits in."""
-    data = load_procedural_data()
+def _build_index(config):
+    """Build the index once and cache it on config."""
+
+    if config.procedural_index is not None:
+        return config.procedural_index
+
+    data = config.procedural_data
 
     intents = {}
     _collect_intents(data["message_intent"], intents)
 
-    generation = {k: v for k, v in data["message_generation"].items() if k != "aliases"}
+    generation = {
+        k: v for k, v in data["message_generation"].items()
+        if k != "aliases"
+    }
+
     blocks, groups = {}, {}
     _collect_blocks(generation, blocks, groups)
 
@@ -61,22 +51,26 @@ def _build_index():
         wem: entry["alias_of"]
         for wem, entry in data["message_generation"].get("aliases", {}).items()
     }
-    return intents, blocks, aliases, groups
+
+    config.procedural_index = (intents, blocks, aliases, groups)
+
+    return config.procedural_index
 
 
-def get_index():
+
+def get_index(config):
     """{wem_id: intent}, {block_key: block}, {alias_wem: canonical_wem}."""
-    intents, blocks, aliases, _ = _build_index()
+    intents, blocks, aliases, _ = _build_index(config)
     return intents, blocks, aliases
 
 
-def block_group(key):
-    return _build_index()[3].get(key)
+def block_group(config, key):
+    return _build_index(config)[3].get(key)
 
 
-def resolve_wem(wem_id):
+def resolve_wem(config, wem_id):
     """Follow alias_of links (message_generation.aliases and intent stubs) to the canonical wem."""
-    intents, _, aliases = get_index()
+    intents, _, aliases = get_index(config)
     wem_id = str(wem_id)
 
     for _ in range(5):  # guard against alias loops
@@ -96,8 +90,8 @@ def pick_field(block, field):
     return random.choice(values)
 
 
-def _subjects(*keys):
-    _, blocks, _ = get_index()
+def _subjects(config, *keys):
+    _, blocks, _ = get_index(config)
     pool = []
     for key in keys:
         if key not in blocks:
@@ -115,16 +109,17 @@ def _clean(text):
 
 # ------------------------------------------------------- block & address builders
 
-def build_from_block(block, intent):
+def build_from_block(config, block, intent):
     """Key order in the JSON IS the grammar order. Blank fragments drop out."""
     parts = []
 
     for key in block:
-        if key not in SPOKEN_KEYS:
+        if key not in config.procedural_prefs["spoken_keys"]:
             continue
 
         if key == "append":
-            chance = _probability(intent, "append_chance", DEFAULT_APPEND_CHANCE)
+            default = config.procedural_prefs["default_append_chance"]
+            chance = _probability(intent, "append_chance", default)
             if random.random() >= chance:
                 continue
             parts.append(".")
@@ -145,10 +140,12 @@ def _probability(intent, key, default):
     return max(0.0, min(100.0, pct)) / 100.0
 
 
-def pick_address(intent):
-    chance = _probability(intent, "address_chance", DEFAULT_ADDRESS_CHANCE)
-    if chance <= 0.0 or random.random() >= chance:
-        return ""
+def pick_address(config, intent):
+    chance = _probability(
+        intent,
+        "address_chance",
+        config.procedural_prefs["default_address_chance"]
+    )
 
     mode = intent.get("address_style", "any")
     if mode == "none":
@@ -156,9 +153,9 @@ def pick_address(intent):
 
     parts = []
 
-    formal = _subjects("address_formal")
-    informal = _subjects("address_informal")
-    if random.random() < TITLE_CHANCE:
+    formal = _subjects(config, "address_formal")
+    informal = _subjects(config, "address_informal")
+    if random.random() < config.procedural_prefs["default_title_chance"] / 100:
         pool = informal if mode == "address_informal" else formal + informal
         if pool:
             parts.append(random.choice(pool))
@@ -178,11 +175,11 @@ def capitalize_sentences(text: str) -> str:
     return re.sub(r"(^|[.!?]\s+)([a-z])", lambda m: m.group(1) + m.group(2).upper(), text)
 
 
-def _generate(wem_id):
+def _generate(config, wem_id):
     """Returns (text, source). source: 'block:<key>' or 'fallback:<reason>'."""
-    intents, blocks, _ = get_index()
+    intents, blocks, _ = get_index(config)
 
-    canonical = resolve_wem(wem_id)
+    canonical = resolve_wem(config, wem_id)
     intent = intents.get(canonical)
 
     if not intent:
@@ -198,19 +195,19 @@ def _generate(wem_id):
     if block is None:
         raise ValueError(f"WEM {canonical}: generator '{key}' is not a block in message_generation")
 
-    body = build_from_block(block, intent)
+    body = build_from_block(config, block, intent)
 
-    return _assemble(pick_address(intent), body), f"block:{key}"
+    return _assemble(pick_address(config, intent), body), f"block:{key}"
 
 
-def generate(wem_id):
+def generate(config, wem_id):
     """wem id in, string out. Unfinished intents return the game's own line, never an error."""
-    text, _ = _generate(wem_id)
+    text, _ = _generate(config, wem_id)
     return capitalize_sentences(text)  # sentence case for the TTS, same as the old picker
 
-def resolve_bulk_aliases(wem_list):
+def resolve_bulk_aliases(config, wem_list):
     """Follow alias_of links (message_generation.aliases and intent stubs) to the canonical wem."""
-    intents, _, aliases = get_index()
+    intents, _, aliases = get_index(config)
     canonical_ids = []
 
     for wem_id in wem_list:
@@ -222,13 +219,3 @@ def resolve_bulk_aliases(wem_list):
             wem_id = target
         canonical_ids.append(wem_id)
     return canonical_ids
-
-def collect_wem_ids(targets):
-    """Recursively collect all WEM IDs from a nested dictionary."""
-    data = load_procedural_data()
-    found = {}
-    for item in targets:
-        node = data["message_intent"][item]
-        _collect_intents(node, found)
-
-    return list(found.keys())
