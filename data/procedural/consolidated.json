@@ -2,13 +2,19 @@
     "metadata": {
         "filepath": "data\\procedural\\consolidated.json",
         "TODO": {
-            "item": "462791110 first word of transcript is unconfirmed, difficult to transliterate",
-            "item2": "add remaining death shout ID's to exclusion list",
-            "item3": "check freighter VO's there may be 3 missing from polestar startup",
-            "excluded_wems": {
-                "3289441": "death shout, sound effect",
-                "961665453": "waking titan: special-purpose voice, never replaced"
-            }
+            "item01": "462791110 first word of transcript is unconfirmed, difficult to transliterate",
+            "item02": "exclude_from_vo_search: exclude these when looking for VO references for the generators."
+        },
+        "exclude_from_vo_search": {
+            "961665453": "waking titan: special-purpose voice, never replaced",
+            "3289441": "VO_Death01, sound effect triggered as a voice line.",
+            "752301356": "VO_Death02, sound effect triggered as a voice line.",
+            "946171572": "VO_Death03, sound effect triggered as a voice line.",
+            "998327261": "VO_Death04, sound effect triggered as a voice line.",
+            "460766259": "VO_Death05, sound effect triggered as a voice line.",
+            "487346738": "VO_Death06, sound effect triggered as a voice line.",
+            "836418899": "VO_Death07, sound effect triggered as a voice line.",
+            "61285078": "VO_Death08, sound effect triggered as a voice line."
         }
     },
     "message_intent": {
@@ -1098,25 +1104,15 @@
                         "original_transcription": "new system discovered",
                         "generator": "new_system_data"
                     }
-                }
-            },
-            "polestar": {
-                "freighter_warp": {
-                    "278919221": {
-                        "filename": "278919221.wem",
-                        "localization": "VO_FreighterIntro_04",
-                        "event": "SuitBoot_FreighterIntro_04",
-                        "original_transcription": "hyperdrive propulsion damaged",
-                        "generator": "freighter_damage",
-                        "intended_meaning": "used in Polestar expedition: freighter warp engine damage"
-                    },
-                    "311554138": {
-                        "filename": "311554138.wem",
-                        "localization": "VO_Warping",
-                        "event": "NOTIFY_WARPING",
-                        "original_transcription": "warping",
-                        "generator": "freighter_warp",
-                        "intended_meaning": "Polestar expedition, freighter is warping to a new destination"
+                },
+                "polestar": {
+                    "370738335": {
+                        "filename": "370738335.wem",
+                        "localization": "VO_FreighterIntro_01",
+                        "event": "SuitBoot_FreighterIntro_01",
+                        "original_transcription": "emergency damage recovery system engaged",
+                        "generator": "recovery_system_engaged",
+                        "intended_meaning": "used in polestar expedition"
                     },
                     "260557941": {
                         "filename": "260557941.wem",
@@ -1126,6 +1122,30 @@
                         "generator": "equipment_recharge_resolved",
                         "intended_meaning": "used in polestar expedition"
                     },
+                    "216590530": {
+                        "filename": "216590530.wem",
+                        "localization": "VO_FreighterIntro_03",
+                        "event": "SuitBoot_FreighterIntro_03",
+                        "original_transcription": "atmosphere analyzed.  support modules: stabilized.",
+                        "generator": "freighter_atmosphere_repaired",
+                        "intended_meaning": "used in Polestar expedition: ?"
+                    },
+                    "278919221": {
+                        "filename": "278919221.wem",
+                        "localization": "VO_FreighterIntro_04",
+                        "event": "SuitBoot_FreighterIntro_04",
+                        "original_transcription": "hyperdrive propulsion damaged",
+                        "generator": "freighter_damage",
+                        "intended_meaning": "used in Polestar expedition: freighter warp engine damage"
+                    },
+                    "1054635143": {
+                        "filename": "1054635143.wem",
+                        "localization": "VO_FreighterIntro_05",
+                        "event": "SuitBoot_FreighterIntro_05",
+                        "original_transcription": "capital ship remote monitoring: activated",
+                        "generator": "freighter_monitor",
+                        "intended_meaning": "used in Polestar expedition: ?"
+                    },
                     "462791110": {
                         "filename": "462791110.wem",
                         "localization": "VO_FreighterIntro_06",
@@ -1134,13 +1154,13 @@
                         "generator": "welcome_home",
                         "intended_meaning": "used in polestar expedition"
                     },
-                    "370738335": {
-                        "filename": "370738335.wem",
-                        "localization": "VO_FreighterIntro_01",
-                        "event": "SuitBoot_FreighterIntro_01",
-                        "original_transcription": "emergency damage recovery system engaged",
-                        "generator": "recovery_system_engaged",
-                        "intended_meaning": "used in polestar expedition"
+                    "311554138": {
+                        "filename": "311554138.wem",
+                        "localization": "VO_Warping",
+                        "event": "NOTIFY_WARPING",
+                        "original_transcription": "warping",
+                        "generator": "freighter_warp",
+                        "intended_meaning": "Polestar expedition? freighter is warping to a new destination"
                     }
                 },
                 "uncategorized": {
@@ -1241,7 +1261,7 @@
                 },
                 "possessive_informal": {
                     "original_intent": [
-                        "it isn't just any suit, it's your suit"
+                        "it isn't just any suit, it's your suit!"
                     ],
                     "subject": [
                         "your",
@@ -3625,7 +3645,7 @@
                         "power",
                         "output capacity",
                         "energy reserves",
-                        "discharge charge"
+                        "discharge ability"
                     ]
                 },
                 "suit_recharge": {
@@ -5722,6 +5742,51 @@
                         "online",
                         "active",
                         "running"
+                    ]
+                },
+                "freighter_atmosphere_repaired": {
+                    "original_intent": [
+                        "atmosphere analyzed.  support modules: stabilized."
+                    ],
+                    "prepend": [
+                        "alert!",
+                        "update!",
+                        "notification!"
+                    ],
+                    "subject": [
+                        "environmental control system",
+                        "environment configuration matrix",
+                        "atmospheric maintenance modules"
+                    ],
+                    "action": [
+                        "returning to normal",
+                        "adjusting to new parameters",
+                        "fully functional",
+                        "restored to nominal function",
+                        "recalibrated and operational"
+                    ]
+                },
+                "freighter_monitor": {
+                    "original_intent": [
+                        "capital ship remote monitoring: activated"
+                    ],
+                    "prepend": [
+                        "alert!",
+                        "update!",
+                        "notification!"
+                    ],
+                    "subject": [
+                        "capital ship remote monitoring:",
+                        "remote freighter monitoring:",
+                        "cargo vessel monitor link:"
+                    ],
+                    "action": [
+                        "engaged",
+                        "online",
+                        "confirmed",
+                        "registered",
+                        "connected",
+                        "active"
                     ]
                 }
             },
