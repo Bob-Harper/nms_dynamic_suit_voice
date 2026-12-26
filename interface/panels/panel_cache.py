@@ -18,7 +18,7 @@ from interface.panels.widgets.cache_management import CacheManagementWidget
 from pipeline.debug_support import debug_error_message
 from pipeline.localization import t
 from pipeline.quick_cache import QuickCacheEngine
-from pipeline.procedural_index import all_wem_ids, get_index
+from pipeline.procedural_utils import get_index, all_wem_ids
 
 class CacheTopUpWorker(QThread):
     """Enqueues missing WEM variations off the main UI thread."""
@@ -70,7 +70,7 @@ class ChamberRefreshWorker(QThread):
                 qce = QuickCacheEngine(self.config)
                 self.config.quick_cache = qce
 
-            wem_ids = all_wem_ids()
+            wem_ids = all_wem_ids(self.config)
             swapped_instant = 0
             queued_fresh = 0
 
@@ -219,7 +219,7 @@ class CachePanel(QWidget):
         self.wem_selector.blockSignals(True)
         self.wem_selector.clear()
 
-        intents, _, _ = get_index()
+        intents, _, _ = get_index(self.config)
         for wem_id in sorted(intents.keys(), key=int):
             phrase = str(intents[wem_id].get("original_transcription") or "").strip()
             vo_name = str(intents[wem_id].get("localization") or "").strip()

@@ -219,3 +219,9 @@ def resolve_bulk_aliases(config, wem_list):
             wem_id = target
         canonical_ids.append(wem_id)
     return canonical_ids
+
+def all_wem_ids(config):
+    """Every wem the game can play: all intents plus all aliases, as sorted strings.
+    Aliases are real audio files the game triggers, so they need cached replacements too."""
+    intents, _, aliases = get_index(config)
+    return sorted(set(intents) | set(aliases), key=int)
