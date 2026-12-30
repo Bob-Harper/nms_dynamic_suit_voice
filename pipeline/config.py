@@ -36,11 +36,9 @@ class SuitVoiceConfig:
         # Load file structures
         self.default_environment = load_json(config_dir / "default_environment_config.json")
         self.environment = load_json(config_dir / "environment_config.json")
-        self.default_customization = load_json(config_dir / "default_customization.json")
+        self.default_customization = load_json(config_dir / "default_user_customization.json")
         self.user_customization = load_json(config_dir / "user_customization.json")
         self.panel_customization = load_json(config_dir / "panel_layout.json")
-
-        self.user_customization_file = config_dir / "user_customization.json"
 
         # --- PROJECT METADATA ---
         project_meta = self.environment.get("project", {})
